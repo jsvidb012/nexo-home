@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Nexo Home">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Nexo Home</title>
+<style>
+/* Compatible con Safari de iOS 12: sin variables CSS, sin "gap" en flexbox, sin Grid. */
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;padding:0;background:#16181c;color:#eceef1;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:rgba(0,0,0,0);}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;-webkit-appearance:none;touch-action:manipulation;cursor:pointer;}
+svg{display:block;width:100%;height:100%;}
+
+#app{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;}
+
+/* Barra superior */
+.barra{height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.marca{display:flex;align-items:center;font-size:17px;font-weight:700;letter-spacing:3px;color:#c9ced6;}
+.logo{width:13px;height:13px;border-radius:3px;background:#2f6fde;background:linear-gradient(135deg,#5aa9ff,#2f6fde);margin-right:14px;transform:rotate(45deg);}
+.estado{display:flex;align-items:center;font-size:17px;color:#9aa1ab;}
+.punto{width:10px;height:10px;border-radius:5px;background:#4cd27a;margin-right:9px;transition:background .3s;}
+.punto.off{background:#ff6b6b;}
+.sep{width:1px;height:20px;background:#343840;margin:0 16px;}
+#hora-mini{font-size:20px;font-weight:500;color:#eceef1;}
+
+/* Vistas */
+#vistas{flex:1;position:relative;}
+.vista{position:absolute;top:0;left:0;right:0;bottom:0;padding:6px 28px 16px;display:flex;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;}
+.vista.activa{opacity:1;visibility:visible;transition:opacity .25s ease;}
+
+/* Inicio */
+.reloj-panel{width:46%;display:flex;flex-direction:column;justify-content:center;padding-right:26px;}
+.hora-grande{font-size:150px;font-weight:200;line-height:1;letter-spacing:-4px;white-space:nowrap;}
+.seg{font-size:40px;font-weight:300;color:#6f7782;margin-left:14px;letter-spacing:0;}
+#fecha-grande{font-size:30px;color:#b4bac3;margin-top:14px;}
+.version{font-size:14px;color:#565d67;margin-top:30px;}
+.mosaico{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:space-between;}
+.tesela{width:48.5%;height:48.5%;text-align:left;background:#22262c;background:linear-gradient(160deg,#272b32,#1e2126);border:1px solid #2c3038;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s ease,background .12s ease;}
+.tesela:active{transform:scale(.97);background:#2c3139;}
+.tesela .ico{width:46px;height:46px;}
+.tesela h3{margin:0;font-size:27px;font-weight:600;}
+.tesela p{margin:6px 0 0;font-size:16px;color:#7d8590;}
+
+/* Secciones provisionales */
+.vista-seccion{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.grande-ico{width:96px;height:96px;margin-bottom:22px;}
+.vista-seccion h2{margin:0 0 14px;font-size:46px;font-weight:600;}
+.desc{max-width:640px;font-size:22px;line-height:1.4;color:#a3aab4;}
+.fase{margin-top:26px;padding:10px 20px;border-radius:999px;background:#23272e;color:#8ab4f8;font-size:17px;font-weight:600;}
+
+/* Navegación inferior */
+.nav{height:94px;flex-shrink:0;display:flex;padding:0 22px 14px;}
+.nav button{flex:1;margin:0 5px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7d8590;font-size:15px;font-weight:600;transition:background .2s,color .2s;}
+.nav button .ico{width:30px;height:30px;margin-bottom:6px;}
+.nav button.activa{background:#262a31;color:#ffffff;}
+.nav button:active{background:#2c3139;}
+
+#aviso-error{display:none;position:absolute;top:70px;left:28px;right:28px;z-index:10;background:#5a1f23;color:#ffd6d6;padding:12px 16px;border-radius:12px;font-size:15px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="barra">
+    <div class="marca" id="marca"><span class="logo"></span>NEXO HOME</div>
+    <div class="estado"><span class="punto" id="red-punto"></span><span id="red-texto">Comprobando…</span><span class="sep"></span><span id="hora-mini">--:--</span></div>
+  </header>
+  <div id="aviso-error"></div>
+  <main id="vistas">
+    <section class="vista" id="v-inicio">
+      <div class="reloj-panel">
+        <div class="hora-grande"><span id="hhmm">--:--</span><span class="seg" id="ss">--</span></div>
+        <div id="fecha-grande">&nbsp;</div>
+        <div class="version" id="version"></div>
+      </div>
+      <div class="mosaico" id="mosaico"></div>
+    </section>
+  </main>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var VERSION = 'v0.2 · fase 2';
+  var CLAVE_SECCION = 'nexo_seccion';
+
+  var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+  var ICONOS = {
+    inicio: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    tiempo: '<path d="M7 19h10a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 19z"/>',
+    luz: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    futbol: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z"/>',
+    radio: '<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 9l10-5"/><circle cx="15.5" cy="15" r="2.5"/><path d="M6.5 13.5h4M6.5 16.5h4"/>',
+    noche: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
+  };
+
+  var SECCIONES = [
+    { id: 'inicio', nombre: 'Inicio', icono: 'inicio', color: '#eceef1' },
+    { id: 'tiempo', nombre: 'Tiempo', titulo: 'Meteorología', icono: 'tiempo', color: '#5aa9ff', fase: 3,
+      desc: 'Temperatura, sensación térmica, humedad, viento, lluvia y previsión por horas y días.' },
+    { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4,
+      desc: 'Precio PVPC de la hora actual, horas más baratas y más caras, y gráfico del día.' },
+    { id: 'futbol', nombre: 'Fútbol', titulo: 'Fútbol TV', icono: 'futbol', color: '#4cd27a', fase: 5,
+      desc: 'Partidos, horarios, competiciones y canales de televisión, en modo solo lectura.' },
+    { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6,
+      desc: 'Tiempo de Juego (COPE) y Radio MARCA en directo.' },
+    { id: 'noche', nombre: 'Noche', titulo: 'Modo nocturno', icono: 'noche', color: '#b39ddb', fase: 7,
+      desc: 'Reloj grande sobre fondo negro, con horario automático y activación manual.' }
+  ];
+
+  var seccionActual = null;
+  var vistas = {};
+  var botones = {};
+
+  function $(id) { return document.getElementById(id); }
+  function dos(n) { return n < 10 ? '0' + n : '' + n; }
+  function texto(el, t) { if (el) { el.textContent = t; } }
+
+  window.onerror = function (msg, url, linea) {
+    var c = $('aviso-error');
+    if (c) {
+      c.style.display = 'block';
+      c.textContent = 'Error: ' + msg + ' (línea ' + linea + ')';
+    }
+    return false;
+  };
+
+  function svg(nombre) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONOS[nombre] + '</svg>';
+  }
+
+  function guardar(clave, valor) {
+    try { localStorage.setItem(clave, valor); } catch (e) { /* navegación privada: se ignora */ }
+  }
+  function leer(clave) {
+    try { return localStorage.getItem(clave); } catch (e) { return null; }
+  }
+
+  /* ---------- Construcción de la interfaz ---------- */
+  function construir() {
+    var nav = $('nav');
+    var mosaico = $('mosaico');
+    var main = $('vistas');
+    vistas.inicio = $('v-inicio');
+
+    for (var i = 0; i < SECCIONES.length; i++) {
+      var s = SECCIONES[i];
+
+      /* Botón de navegación */
+      var b = document.createElement('button');
+      b.innerHTML = '<span class="ico">' + svg(s.icono) + '</span>' + s.nombre;
+      b.setAttribute('data-id', s.id);
+      b.addEventListener('click', alPulsar);
+      nav.appendChild(b);
+      botones[s.id] = b;
+
+      if (s.id === 'inicio') { continue; }
+
+      /* Vista provisional de la sección */
+      var v = document.createElement('section');
+      v.className = 'vista vista-seccion';
+      v.innerHTML =
+        '<div class="grande-ico" style="color:' + s.color + '">' + svg(s.icono) + '</div>' +
+        '<h2>' + s.titulo + '</h2>' +
+        '<div class="desc">' + s.desc + '</div>' +
+        '<div class="fase">Se construirá en la fase ' + s.fase + '</div>';
+      main.appendChild(v);
+      vistas[s.id] = v;
+
+      /* Tesela del inicio (sin datos inventados) */
+      if (s.id !== 'noche') {
+        var t = document.createElement('button');
+        t.className = 'tesela';
+        t.setAttribute('data-id', s.id);
+        t.innerHTML =
+          '<span class="ico" style="color:' + s.color + '">' + svg(s.icono) + '</span>' +
+          '<span><h3>' + s.titulo + '</h3><p>Disponible en la fase ' + s.fase + '</p></span>';
+        t.addEventListener('click', alPulsar);
+        mosaico.appendChild(t);
+      }
+    }
+    texto($('version'), 'Nexo Home ' + VERSION);
+  }
+
+  function alPulsar(e) {
+    ir(e.currentTarget.getAttribute('data-id'));
+  }
+
+  function ir(id) {
+    if (!vistas[id] || id === seccionActual) { return; }
+    for (var k in vistas) {
+      if (vistas.hasOwnProperty(k)) {
+        vistas[k].className = vistas[k].className.replace(/\s*activa/g, '') + (k === id ? ' activa' : '');
+        botones[k].className = k === id ? 'activa' : '';
+      }
+    }
+    seccionActual = id;
+    guardar(CLAVE_SECCION, id);
+  }
+
+  /* ---------- Reloj (sincronizado con el cambio de segundo) ---------- */
+  function tic() {
+    var d = new Date();
+    var hhmm = dos(d.getHours()) + ':' + dos(d.getMinutes());
+    texto($('hhmm'), hhmm);
+    texto($('ss'), dos(d.getSeconds()));
+    texto($('hora-mini'), hhmm);
+    texto($('fecha-grande'), DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]);
+    setTimeout(tic, 1000 - (Date.now() % 1000) + 15);
+  }
+
+  /* ---------- Estado de la conexión ---------- */
+  var temporizadorRed = null;
+  function pintarRed(mensaje) {
+    var on = navigator.onLine;
+    $('red-punto').className = on ? 'punto' : 'punto off';
+    texto($('red-texto'), mensaje || (on ? 'Conectado' : 'Sin conexión'));
+  }
+  function horaCorta() {
+    var d = new Date();
+    return dos(d.getHours()) + ':' + dos(d.getMinutes());
+  }
+
+  /* ---------- Arranque ---------- */
+  construir();
+  tic();
+  pintarRed();
+
+  window.addEventListener('offline', function () {
+    clearTimeout(temporizadorRed);
+    pintarRed('Sin conexión desde las ' + horaCorta());
+  });
+  window.addEventListener('online', function () {
+    clearTimeout(temporizadorRed);
+    pintarRed('Reconectado a las ' + horaCorta());
+    temporizadorRed = setTimeout(function () { pintarRed(); }, 15000);
+  });
+
+  /* Evita el rebote de la página al arrastrar el dedo. */
+  document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+  /* Mantener pulsado «NEXO HOME» 2 segundos recarga la aplicación. */
+  var pulsacion = null;
+  $('marca').addEventListener('touchstart', function () {
+    pulsacion = setTimeout(function () { location.reload(); }, 2000);
+  });
+  $('marca').addEventListener('touchend', function () { clearTimeout(pulsacion); });
+
+  var guardada = leer(CLAVE_SECCION);
+  ir(guardada && vistas[guardada] ? guardada : 'inicio');
+})();
+</script>
+</body>
+</html>
