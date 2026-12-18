@@ -220,6 +220,32 @@ svg{display:block;width:100%;height:100%;}
 .tp-radio{font-size:17px !important;line-height:1.35;color:#b4bac3 !important;}
 .tp-radio b{display:block;font-size:20px;color:#eceef1;font-weight:600;}
 .tp-radio .rojo{color:#ff6b6b;}
+/* Modo nocturno */
+#noche{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;}
+#noche.visible{display:flex;}
+.n-hora{font-size:240px;font-weight:100;line-height:1;letter-spacing:-6px;color:#5b6068;}
+.n-fecha{font-size:34px;font-weight:300;color:#3c4047;margin-top:22px;}
+.nc{flex:1;display:flex;min-width:0;}
+.nc-izq{width:42%;margin-right:14px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.nc-izq .grande-ico{width:88px;height:88px;margin-bottom:16px;color:#b39ddb;}
+.nc-izq h2{margin:0 0 10px;font-size:36px;font-weight:600;}
+.nc-izq p{margin:0;font-size:19px;line-height:1.4;color:#a3aab4;}
+.btn-grande{margin-top:26px;padding:20px 34px;border-radius:18px;background:#5b4a8a;color:#fff;font-size:23px;font-weight:700;display:flex;align-items:center;}
+.btn-grande:active{background:#6c5aa0;}
+.btn-grande svg{width:28px;height:28px;margin-right:12px;}
+.nc-der{flex:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;}
+.nc-der h3{margin:0 0 16px;font-size:24px;font-weight:600;}
+.nc-fila{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid #2e3239;}
+.nc-fila span.et{font-size:21px;color:#c9ced6;}
+.dos-op{display:flex;background:#1c1f24;border:1px solid #2c3038;border-radius:14px;padding:3px;}
+.dos-op button{padding:12px 22px;border-radius:11px;font-size:19px;font-weight:600;color:#9aa1ab;}
+.dos-op button.activa{background:#5b4a8a;color:#fff;}
+.paso{display:flex;align-items:center;}
+.paso button{width:58px;height:58px;border-radius:29px;background:#2c3139;font-size:30px;font-weight:300;color:#fff;line-height:58px;text-align:center;}
+.paso button:active{background:#3a3f47;}
+.paso b{width:110px;text-align:center;font-size:32px;font-weight:400;}
+.paso.inactivo{opacity:.4;}
+.nc-info{margin-top:auto;padding-top:14px;font-size:17px;line-height:1.45;color:#9aa1ab;}
 #aviso-act{position:absolute;left:50%;bottom:110px;z-index:20;width:520px;margin-left:-260px;padding:14px 20px;border-radius:14px;background:#2f6fde;color:#fff;font-size:18px;font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s;}
 #aviso-act.visible{opacity:1;visibility:visible;transition:opacity .4s;}
 #aviso-error{display:none;position:absolute;top:70px;left:28px;right:28px;z-index:10;background:#5a1f23;color:#ffd6d6;padding:12px 16px;border-radius:12px;font-size:15px;}
@@ -329,8 +355,26 @@ svg{display:block;width:100%;height:100%;}
         <div class="dep-pie">Emisiones oficiales en directo de COPE y Radio MARCA · Nexo Home no añade publicidad · la radio no se inicia sola</div>
       </div>
     </section>
+    <section class="vista" id="v-noche">
+      <div class="nc">
+        <div class="tarjeta nc-izq">
+          <div class="grande-ico" id="nc-ico"></div>
+          <h2>Modo nocturno</h2>
+          <p>Reloj grande sobre fondo negro.<br>Toca la pantalla para volver.</p>
+          <button class="btn-grande" id="nc-activar"></button>
+        </div>
+        <div class="tarjeta nc-der">
+          <h3>Activación automática</h3>
+          <div class="nc-fila"><span class="et">Programación</span><div class="dos-op"><button id="nc-si">Activada</button><button id="nc-no">Desactivada</button></div></div>
+          <div class="nc-fila"><span class="et">Desde</span><div class="paso" id="nc-paso-ini"><button id="nc-ini-menos">−</button><b id="nc-ini">23:00</b><button id="nc-ini-mas">+</button></div></div>
+          <div class="nc-fila"><span class="et">Hasta</span><div class="paso" id="nc-paso-fin"><button id="nc-fin-menos">−</button><b id="nc-fin">08:00</b><button id="nc-fin-mas">+</button></div></div>
+          <div class="nc-info" id="nc-info"></div>
+        </div>
+      </div>
+    </section>
   </main>
   <nav class="nav" id="nav"></nav>
+  <div id="noche"><div class="n-hora" id="n-hora">--:--</div><div class="n-fecha" id="n-fecha">&nbsp;</div></div>
 </div>
 
 <script>
@@ -338,8 +382,8 @@ svg{display:block;width:100%;height:100%;}
   'use strict';
 
   /* IMPORTANTE: al publicar una versión nueva, cambiar este número Y el de version.json. */
-  var VERSION_APP = '0.6.0';
-  var VERSION = 'v' + VERSION_APP + ' · fase 6';
+  var VERSION_APP = '0.7.0';
+  var VERSION = 'v' + VERSION_APP + ' · fase 7';
   var CLAVE_SECCION = 'nexo_seccion';
 
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -361,8 +405,7 @@ svg{display:block;width:100%;height:100%;}
     { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4, real: true },
     { id: 'futbol', nombre: 'Mi Madrid', titulo: 'Mi Madrid', icono: 'futbol', color: '#4cd27a', fase: 5, real: true, escudo: true },
     { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6, real: true },
-    { id: 'noche', nombre: 'Noche', titulo: 'Modo nocturno', icono: 'noche', color: '#b39ddb', fase: 7,
-      desc: 'Reloj grande sobre fondo negro, con horario automático y activación manual.' }
+    { id: 'noche', nombre: 'Noche', titulo: 'Modo nocturno', icono: 'noche', color: '#b39ddb', fase: 7, real: true }
   ];
 
   var seccionActual = null;
@@ -404,6 +447,7 @@ svg{display:block;width:100%;height:100%;}
     vistas.luz = $('v-luz');
     vistas.futbol = $('v-dep');
     vistas.radio = $('v-radio');
+    vistas.noche = $('v-noche');
 
     for (var i = 0; i < SECCIONES.length; i++) {
       var s = SECCIONES[i];
@@ -462,6 +506,7 @@ svg{display:block;width:100%;height:100%;}
     guardar(CLAVE_SECCION, id);
     if (id === 'luz' && luz.fechaHoy) { pintarLuz(); }
     if (id === 'futbol' && dep) { pintarDep(); }
+    if (id === 'noche' && noche) { pintarAjustesNoche(); }
   }
 
   /* ---------- Reloj ---------- */
@@ -473,6 +518,7 @@ svg{display:block;width:100%;height:100%;}
     texto($('hora-mini'), hhmm);
     texto($('fecha-grande'), DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]);
     comprobarCambioHora(d);
+    if (noche.listo) { revisarNoche(d); comprobarInactividad(d.getTime()); }
     setTimeout(tic, 1000 - (Date.now() % 1000) + 15);
   }
 
@@ -1700,6 +1746,138 @@ svg{display:block;width:100%;height:100%;}
     setInterval(vigilarRadio, 5000);
   }
 
+  /* =====================================================================
+     REGRESO AUTOMÁTICO A INICIO (120 s sin tocar la pantalla)
+     Solo se anota la hora del último toque; la comprobación va en el reloj
+     que ya funciona cada segundo (sin temporizadores nuevos).
+     ===================================================================== */
+  var INACTIVIDAD = 120000;
+  var ultimaActividad = Date.now();
+  function marcarActividad() { ultimaActividad = Date.now(); }
+  function comprobarInactividad(t) {
+    if (noche.activo || !seccionActual || seccionActual === 'inicio') { return; }
+    if (t - ultimaActividad >= INACTIVIDAD) { ir('inicio'); }
+  }
+
+  /* =====================================================================
+     MODO NOCTURNO
+     ===================================================================== */
+  var CLAVE_NOCHE = 'nexo_noche_v1';
+  var NOCHE_PASO = 30;   /* minutos por pulsación de − / + */
+  var noche = { listo: false, activo: false, porHorario: false, auto: true, ini: 23 * 60, fin: 8 * 60, suprimidoHasta: 0, minutoPintado: '' };
+
+  function minutosDe(d) { return d.getHours() * 60 + d.getMinutes(); }
+  function textoMinutos(m) { return dos(Math.floor(m / 60)) + ':' + dos(m % 60); }
+  function enVentana(d) {
+    var m = minutosDe(d);
+    if (noche.ini === noche.fin) { return false; }
+    return noche.ini < noche.fin ? (m >= noche.ini && m < noche.fin) : (m >= noche.ini || m < noche.fin);
+  }
+  /* Momento en que termina la ventana nocturna en curso (puede ser mañana). */
+  function finVentana(d) {
+    var dia = (noche.ini > noche.fin && minutosDe(d) >= noche.ini) ? 1 : 0;
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + dia, Math.floor(noche.fin / 60), noche.fin % 60, 0, 0).getTime();
+  }
+  function minutosValidos(v) { return typeof v === 'number' && v >= 0 && v < 1440 && v % NOCHE_PASO === 0; }
+  function guardarNoche() {
+    guardar(CLAVE_NOCHE, JSON.stringify({ auto: noche.auto, ini: noche.ini, fin: noche.fin, sup: noche.suprimidoHasta }));
+  }
+  function cargarNoche() {
+    var g = leerJSON(CLAVE_NOCHE);
+    if (!g) { return; }
+    if (typeof g.auto === 'boolean') { noche.auto = g.auto; }
+    if (minutosValidos(g.ini)) { noche.ini = g.ini; }
+    if (minutosValidos(g.fin)) { noche.fin = g.fin; }
+    if (typeof g.sup === 'number') { noche.suprimidoHasta = g.sup; }
+  }
+
+  function pintarRelojNoche(d) {
+    var hhmm = dos(d.getHours()) + ':' + dos(d.getMinutes());
+    if (hhmm === noche.minutoPintado) { return; }   /* solo cambia una vez por minuto */
+    noche.minutoPintado = hhmm;
+    texto($('n-hora'), hhmm);
+    texto($('n-fecha'), DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]);
+  }
+  function activarNoche(porHorario) {
+    if (noche.activo) { return; }
+    noche.activo = true;
+    noche.porHorario = !!porHorario;
+    noche.minutoPintado = '';
+    pintarRelojNoche(new Date());
+    $('noche').className = 'visible';
+  }
+  function salirNoche(manual) {
+    if (!noche.activo) { return; }
+    var ahora = new Date();
+    noche.activo = false;
+    $('noche').className = '';
+    if (manual && enVentana(ahora)) {
+      /* No reactivar hasta que termine la noche en curso. */
+      noche.suprimidoHasta = finVentana(ahora);
+      guardarNoche();
+    }
+    marcarActividad();
+    ir('inicio');
+  }
+  /* Se llama cada segundo desde el reloj; normalmente no hace nada. */
+  function revisarNoche(d) {
+    if (noche.activo) {
+      pintarRelojNoche(d);
+      if (noche.porHorario && (!noche.auto || !enVentana(d))) { salirNoche(false); }
+      return;
+    }
+    if (noche.auto && enVentana(d) && d.getTime() >= noche.suprimidoHasta) { activarNoche(true); }
+  }
+
+  function pintarAjustesNoche() {
+    $('nc-si').className = noche.auto ? 'activa' : '';
+    $('nc-no').className = noche.auto ? '' : 'activa';
+    texto($('nc-ini'), textoMinutos(noche.ini));
+    texto($('nc-fin'), textoMinutos(noche.fin));
+    $('nc-paso-ini').className = 'paso' + (noche.auto ? '' : ' inactivo');
+    $('nc-paso-fin').className = 'paso' + (noche.auto ? '' : ' inactivo');
+    var info;
+    if (!noche.auto) {
+      info = 'Solo se activa con el botón «Activar ahora».';
+    } else if (noche.ini === noche.fin) {
+      info = 'La hora de inicio y la de fin deben ser distintas.';
+    } else {
+      info = 'Se activará a las ' + textoMinutos(noche.ini) + ' y se apagará a las ' + textoMinutos(noche.fin) + '.';
+      if (noche.suprimidoHasta > Date.now()) { info += '<br>Esta noche se ha salido a mano: volverá a activarse en el próximo horario.'; }
+    }
+    html($('nc-info'), info + '<br>El brillo se ajusta en el propio iPad (Centro de control).');
+  }
+  function cambiarHoraNoche(cual, delta) {
+    if (!noche.auto) { return; }
+    noche[cual] = (noche[cual] + delta + 1440) % 1440;
+    noche.suprimidoHasta = 0;   /* un horario nuevo anula la salida manual anterior */
+    guardarNoche();
+    pintarAjustesNoche();
+  }
+
+  function iniciarNoche() {
+    cargarNoche();
+    html($('nc-ico'), svg('noche'));
+    html($('nc-activar'), svg('noche') + 'Activar ahora');
+    $('nc-activar').addEventListener('click', function () { activarNoche(false); });
+    $('nc-si').addEventListener('click', function () { noche.auto = true; guardarNoche(); pintarAjustesNoche(); });
+    $('nc-no').addEventListener('click', function () { noche.auto = false; guardarNoche(); pintarAjustesNoche(); });
+    $('nc-ini-menos').addEventListener('click', function () { cambiarHoraNoche('ini', -NOCHE_PASO); });
+    $('nc-ini-mas').addEventListener('click', function () { cambiarHoraNoche('ini', NOCHE_PASO); });
+    $('nc-fin-menos').addEventListener('click', function () { cambiarHoraNoche('fin', -NOCHE_PASO); });
+    $('nc-fin-mas').addEventListener('click', function () { cambiarHoraNoche('fin', NOCHE_PASO); });
+    /* Un toque sale del modo nocturno. touchend evita que el toque «atraviese» a la pantalla de debajo. */
+    var capa = $('noche');
+    capa.addEventListener('touchend', function (e) { e.preventDefault(); salirNoche(true); });
+    capa.addEventListener('click', function () { salirNoche(true); });
+    /* Cualquier toque, pulsación o desplazamiento reinicia el contador de inactividad. */
+    var tipos = ['touchstart', 'touchmove', 'mousedown', 'keydown', 'wheel', 'scroll'];
+    for (var i = 0; i < tipos.length; i++) { document.addEventListener(tipos[i], marcarActividad, true); }
+    noche.listo = true;   /* a partir de aquí el reloj puede activar el modo nocturno */
+    pintarAjustesNoche();
+    revisarNoche(new Date());
+  }
+
   /* ---------- Arranque ---------- */
   construir();
   tic();
@@ -1750,6 +1928,7 @@ svg{display:block;width:100%;height:100%;}
   iniciarLuz();
   iniciarDep();
   iniciarRadio();
+  iniciarNoche();
 })();
 </script>
 </body>
