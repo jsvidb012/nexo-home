@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Nexo Diag">
+<meta name="format-detection" content="telephone=no">
+<title>Nexo Home · Diagnóstico</title>
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:#1b1d21;color:#e9eaec;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0);}
+body{padding:18px 20px 40px;}
+.cabecera{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #2e3137;margin-bottom:14px;}
+.marca{display:flex;align-items:center;}
+.punto{width:14px;height:14px;border-radius:7px;background:#4cd27a;margin-right:12px;animation:latido 2s ease-in-out infinite;}
+@keyframes latido{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.8);}}
+h1{margin:0;font-size:26px;font-weight:600;letter-spacing:.5px;}
+.sub{font-size:15px;color:#9aa0a8;margin-top:2px;}
+.reloj{text-align:right;}
+#hora{font-size:44px;font-weight:200;line-height:1;}
+#fecha{font-size:16px;color:#9aa0a8;margin-top:4px;}
+.resumen{display:flex;margin-bottom:14px;}
+.cifra{flex:1;background:#24272c;border-radius:12px;padding:12px 14px;margin-right:10px;}
+.cifra:last-child{margin-right:0;}
+.cifra b{display:block;font-size:30px;font-weight:600;}
+.cifra span{font-size:14px;color:#9aa0a8;}
+.c-ok b{color:#4cd27a;}.c-aviso b{color:#f2c14e;}.c-fallo b{color:#ff6b6b;}.c-pend b{color:#8ab4f8;}
+.rejilla{display:flex;flex-wrap:wrap;justify-content:space-between;}
+.tarjeta{width:49.2%;background:#24272c;border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.ancha{width:100%;}
+.tarjeta h2{margin:0 0 8px;font-size:19px;font-weight:600;color:#cfd3d8;}
+.fila{display:flex;align-items:flex-start;padding:7px 0;border-top:1px solid #2e3137;font-size:15px;}
+.fila:first-child{border-top:0;}
+.nombre{width:40%;color:#d6d9dd;padding-right:8px;}
+.estado{width:76px;text-align:center;font-weight:700;font-size:12px;border-radius:6px;padding:3px 0;margin-right:10px;flex-shrink:0;}
+.detalle{flex:1;color:#9aa0a8;word-wrap:break-word;overflow-wrap:break-word;min-width:0;}
+.ok{background:#1f3a2a;color:#4cd27a;}.aviso{background:#3a331c;color:#f2c14e;}.fallo{background:#3d2224;color:#ff6b6b;}.pendiente{background:#22304a;color:#8ab4f8;}.info{background:#2e3137;color:#c3c7cd;}
+.botones{display:flex;flex-wrap:wrap;margin-top:10px;}
+button{font:inherit;font-size:17px;font-weight:600;color:#fff;background:#3a3f47;border:0;border-radius:12px;padding:14px 18px;margin:0 10px 10px 0;-webkit-appearance:none;}
+button:active{background:#4b525c;}
+button.primario{background:#2f6fde;}
+#aviso-error{display:none;background:#5a1f23;color:#ffd6d6;padding:12px 14px;border-radius:12px;margin-bottom:12px;font-size:15px;}
+textarea{width:100%;height:160px;background:#16181b;color:#cfd3d8;border:1px solid #2e3137;border-radius:10px;padding:10px;font-family:Menlo,monospace;font-size:12px;}
+.pie{font-size:13px;color:#6f757d;margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="cabecera">
+  <div class="marca"><div class="punto"></div><div><h1>NEXO HOME</h1><div class="sub">Fase 1 · Diagnóstico del iPad</div></div></div>
+  <div class="reloj"><div id="hora">--:--:--</div><div id="fecha">&nbsp;</div></div>
+</div>
+<div id="aviso-error"></div>
+<div class="resumen">
+  <div class="cifra c-ok"><b id="n-ok">0</b><span>Correctas</span></div>
+  <div class="cifra c-aviso"><b id="n-aviso">0</b><span>Avisos</span></div>
+  <div class="cifra c-fallo"><b id="n-fallo">0</b><span>Fallos</span></div>
+  <div class="cifra c-pend"><b id="n-pendiente">0</b><span>En curso</span></div>
+</div>
+<div class="rejilla">
+  <div class="tarjeta"><h2>Dispositivo</h2><div id="g-dispositivo"></div></div>
+  <div class="tarjeta"><h2>JavaScript</h2><div id="g-js"></div></div>
+  <div class="tarjeta"><h2>Diseño (CSS)</h2><div id="g-css"></div></div>
+  <div class="tarjeta"><h2>Almacenamiento</h2><div id="g-alm"></div></div>
+  <div class="tarjeta"><h2>Conexiones HTTPS</h2><div id="g-red"></div><div class="botones"><button id="b-red">Repetir conexiones</button></div></div>
+  <div class="tarjeta"><h2>Audio</h2><div id="g-audio"></div><div class="botones"><button class="primario" id="b-tono1">Tono (reproductor)</button><button id="b-tono2">Tono (Web Audio)</button></div></div>
+  <div class="tarjeta ancha"><h2>Informe</h2><div class="botones"><button class="primario" id="b-informe">Generar informe</button><button id="b-recargar">Recargar página</button></div><textarea id="informe" placeholder="Pulsa «Generar informe»"></textarea><div class="pie" id="pie"></div></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var VERSION = 'Diagnóstico 1.0';
+  var resultados = [];
+  var ETIQ = { ok: 'OK', aviso: 'AVISO', fallo: 'FALLO', pendiente: 'EN CURSO', info: 'INFO' };
+  var GRUPOS = [
+    ['g-dispositivo', 'DISPOSITIVO'], ['g-js', 'JAVASCRIPT'], ['g-css', 'CSS'],
+    ['g-alm', 'ALMACENAMIENTO'], ['g-red', 'CONEXIONES'], ['g-audio', 'AUDIO']
+  ];
+  var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var ultimoEventoRed = '';
+
+  function $(id) { return document.getElementById(id); }
+  function dos(n) { return n < 10 ? '0' + n : '' + n; }
+  function horaTexto(d) { return dos(d.getHours()) + ':' + dos(d.getMinutes()) + ':' + dos(d.getSeconds()); }
+  function texto(el, t) { if (el) { el.textContent = t; } }
+
+  window.onerror = function (msg, url, linea) {
+    var c = $('aviso-error');
+    if (c) {
+      c.style.display = 'block';
+      c.textContent = 'Error de JavaScript: ' + msg + ' (línea ' + linea + ')';
+    }
+    return false;
+  };
+
+  /* ---------- Resultados ---------- */
+  function actualizarResumen() {
+    var n = { ok: 0, aviso: 0, fallo: 0, pendiente: 0 };
+    for (var i = 0; i < resultados.length; i++) {
+      if (n.hasOwnProperty(resultados[i].estado)) { n[resultados[i].estado]++; }
+    }
+    texto($('n-ok'), n.ok);
+    texto($('n-aviso'), n.aviso);
+    texto($('n-fallo'), n.fallo);
+    texto($('n-pendiente'), n.pendiente);
+  }
+
+  function fila(grupo, nombre) {
+    var div = document.createElement('div');
+    var n = document.createElement('span');
+    var e = document.createElement('span');
+    var d = document.createElement('span');
+    var reg = { grupo: grupo, nombre: nombre, estado: 'pendiente', detalle: '' };
+    div.className = 'fila';
+    n.className = 'nombre';
+    e.className = 'estado pendiente';
+    d.className = 'detalle';
+    n.textContent = nombre;
+    e.textContent = ETIQ.pendiente;
+    div.appendChild(n); div.appendChild(e); div.appendChild(d);
+    $(grupo).appendChild(div);
+    resultados.push(reg);
+    actualizarResumen();
+    return function (estado, detalle) {
+      reg.estado = estado;
+      reg.detalle = detalle || '';
+      e.className = 'estado ' + estado;
+      e.textContent = ETIQ[estado];
+      d.textContent = detalle || '';
+      actualizarResumen();
+    };
+  }
+
+  function registrar(grupo, nombre, estado, detalle) { fila(grupo, nombre)(estado, detalle); }
+
+  /* ---------- Reloj ---------- */
+  function tic() {
+    var d = new Date();
+    texto($('hora'), horaTexto(d));
+    texto($('fecha'), DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear());
+  }
+
+  /* ---------- Dispositivo ---------- */
+  function pruebasDispositivo() {
+    var g = 'g-dispositivo';
+    var ua = navigator.userAgent;
+    var m = ua.match(/OS (\d+)_(\d+)(?:_(\d+))?/);
+    registrar(g, 'Sistema', m ? 'info' : 'aviso', m ? ('iOS ' + m[1] + '.' + m[2] + (m[3] ? '.' + m[3] : '')) : 'No identificado');
+    registrar(g, 'Navegador', 'info', ua);
+    registrar(g, 'Pantalla', 'info', screen.width + ' × ' + screen.height + ' puntos · densidad ' + (window.devicePixelRatio || 1) + 'x');
+
+    var fv = fila(g, 'Ventana útil');
+    function medir() {
+      fv('info', window.innerWidth + ' × ' + window.innerHeight + ' · ' + (window.innerWidth > window.innerHeight ? 'horizontal' : 'vertical'));
+    }
+    medir();
+    window.addEventListener('resize', medir);
+    window.addEventListener('orientationchange', function () { setTimeout(medir, 300); });
+
+    var standalone = navigator.standalone === true;
+    registrar(g, 'Abierta desde icono', standalone ? 'ok' : 'info', standalone ? 'Sí: pantalla completa' : 'No: está dentro de Safari');
+
+    var off = -new Date().getTimezoneOffset() / 60;
+    registrar(g, 'Zona horaria', 'info', 'UTC' + (off >= 0 ? '+' : '') + off);
+    registrar(g, 'Brillo y bloqueo', 'info', 'Una web no puede controlarlos: se configuran en Ajustes');
+
+    var t = window.performance && window.performance.timing;
+    if (t && t.navigationStart) {
+      registrar(g, 'Carga hasta ejecutar código', 'info', (Date.now() - t.navigationStart) + ' ms');
+    }
+  }
+
+  /* ---------- JavaScript ---------- */
+  function probarSintaxis(g, nombre, codigo) {
+    var f = fila(g, nombre);
+    try {
+      /* Solo se analiza la sintaxis; si no es válida, lanza un error. */
+      new Function(codigo);
+      f('ok', 'Soportado (Nexo Home usará ES5 igualmente)');
+    } catch (e) {
+      f('aviso', 'No soportado · Nexo Home no lo usará');
+    }
+  }
+
+  function pruebasJS() {
+    var g = 'g-js';
+    var es5 = typeof JSON === 'object' && typeof Array.prototype.forEach === 'function' &&
+      typeof Object.keys === 'function' && typeof Function.prototype.bind === 'function' &&
+      typeof Array.isArray === 'function';
+    registrar(g, 'JavaScript ES5', es5 ? 'ok' : 'fallo', es5 ? 'Base completa disponible' : 'Falta la base ES5');
+    registrar(g, 'Promesas', typeof Promise === 'function' ? 'ok' : 'aviso', typeof Promise === 'function' ? 'Disponibles' : 'No disponibles');
+    registrar(g, 'fetch()', typeof window.fetch === 'function' ? 'ok' : 'aviso',
+      typeof window.fetch === 'function' ? 'Disponible (usaremos XMLHttpRequest)' : 'No disponible · usaremos XMLHttpRequest');
+
+    probarSintaxis(g, 'let / const', 'let a = 1; const b = 2; return a + b;');
+    probarSintaxis(g, 'Funciones flecha', 'var f = () => 1; return f();');
+    probarSintaxis(g, 'Plantillas de texto', 'return `a${1}`;');
+    probarSintaxis(g, 'async / await', 'return (async function () { await 1; })();');
+    probarSintaxis(g, 'Encadenamiento opcional ?.', 'var o = {}; return o?.a;');
+    probarSintaxis(g, 'Operador ??', 'return null ?? 1;');
+
+    try {
+      var s = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      var esp = /lunes|martes|miércoles|jueves|viernes|sábado|domingo/i.test(s);
+      registrar(g, 'Fechas en español (Intl)', esp ? 'ok' : 'aviso', esp ? s : ('Devuelve «' + s + '» · el reloj usará su propio formato'));
+    } catch (e) {
+      registrar(g, 'Fechas en español (Intl)', 'aviso', 'No disponible · el reloj usará su propio formato');
+    }
+
+    var ft = fila(g, 'Precisión del temporizador');
+    ft('pendiente', 'Midiendo 5 segundos…');
+    var t0 = Date.now(), ticks = 0;
+    var id = setInterval(function () {
+      ticks++;
+      if (ticks === 5) {
+        clearInterval(id);
+        var desvio = Date.now() - t0 - 5000;
+        ft(Math.abs(desvio) < 400 ? 'ok' : 'aviso', 'Desvío de ' + desvio + ' ms en 5 s');
+      }
+    }, 1000);
+  }
+
+  /* ---------- CSS ---------- */
+  function soporta(prop, valor) {
+    try {
+      if (window.CSS && typeof window.CSS.supports === 'function') { return window.CSS.supports(prop, valor); }
+    } catch (e) { /* sigue con el método alternativo */ }
+    var el = document.createElement('div');
+    try { el.style[prop] = valor; } catch (e2) { return false; }
+    return !!el.style[prop];
+  }
+
+  function pruebasCSS() {
+    var g = 'g-css';
+    var flex = soporta('display', 'flex');
+    registrar(g, 'Flexbox', flex ? 'ok' : 'fallo', flex ? 'Disponible · base del diseño' : 'No disponible');
+    var vars = soporta('--prueba', '0');
+    registrar(g, 'Variables CSS', vars ? 'ok' : 'aviso', vars ? 'Disponibles' : 'No disponibles');
+    var anim = soporta('animation-name', 'latido');
+    registrar(g, 'Animaciones', anim ? 'ok' : 'aviso', anim ? 'El punto verde de la cabecera debe latir' : 'No disponibles');
+    var tr = soporta('transform', 'translateZ(0)');
+    registrar(g, 'Transformaciones 3D', tr ? 'ok' : 'aviso', tr ? 'Disponibles (animaciones fluidas)' : 'No disponibles');
+    var grid = soporta('display', 'grid');
+    registrar(g, 'CSS Grid', 'info', grid ? 'Disponible, pero usaremos Flexbox' : 'No disponible · usaremos Flexbox');
+    var blur = soporta('-webkit-backdrop-filter', 'blur(8px)') || soporta('backdrop-filter', 'blur(8px)');
+    registrar(g, 'Desenfoque de fondo', blur ? 'ok' : 'aviso', blur ? 'Disponible (usar con moderación en A7)' : 'No disponible');
+  }
+
+  /* ---------- Almacenamiento ---------- */
+  function pruebasAlmacenamiento() {
+    var g = 'g-alm';
+    try {
+      localStorage.setItem('nexo_prueba', '1');
+      var v = localStorage.getItem('nexo_prueba');
+      localStorage.removeItem('nexo_prueba');
+      if (v !== '1') { throw new Error('Lectura incorrecta'); }
+      var visitas = parseInt(localStorage.getItem('nexo_visitas') || '0', 10) + 1;
+      var anterior = localStorage.getItem('nexo_ultima');
+      localStorage.setItem('nexo_visitas', String(visitas));
+      localStorage.setItem('nexo_ultima', horaTexto(new Date()));
+      registrar(g, 'Memoria local', 'ok', 'Funciona · aperturas registradas: ' + visitas);
+      registrar(g, 'Persistencia', visitas > 1 ? 'ok' : 'info',
+        visitas > 1 ? ('Recuerda datos · apertura anterior a las ' + anterior) : 'Pulsa «Recargar página» para comprobarlo');
+    } catch (e) {
+      registrar(g, 'Memoria local', 'fallo', e.message + ' (¿navegación privada?)');
+    }
+
+    try {
+      sessionStorage.setItem('nexo_s', '1');
+      var ok = sessionStorage.getItem('nexo_s') === '1';
+      sessionStorage.removeItem('nexo_s');
+      registrar(g, 'Memoria de sesión', ok ? 'ok' : 'fallo', ok ? 'Funciona' : 'Lectura incorrecta');
+    } catch (e2) {
+      registrar(g, 'Memoria de sesión', 'fallo', e2.message);
+    }
+
+    var fi = fila(g, 'IndexedDB');
+    if (!window.indexedDB) {
+      fi('aviso', 'No disponible (no es imprescindible)');
+    } else {
+      try {
+        var req = window.indexedDB.open('nexo_prueba', 1);
+        req.onsuccess = function () { req.result.close(); fi('ok', 'Disponible'); };
+        req.onerror = function () { fi('aviso', 'Presente, pero no se pudo abrir'); };
+      } catch (e3) {
+        fi('aviso', e3.message);
+      }
+    }
+
+    registrar(g, 'Service Worker', 'info', ('serviceWorker' in navigator) ? 'Disponible (uso limitado en iOS 12)' : 'No disponible');
+  }
+
+  /* ---------- Conexiones ---------- */
+  function peticion(url, cb) {
+    var xhr = new XMLHttpRequest();
+    var t0 = Date.now();
+    var hecho = false;
+    function fin(err) {
+      if (hecho) { return; }
+      hecho = true;
+      cb(err, xhr, Date.now() - t0);
+    }
+    try {
+      xhr.open('GET', url, true);
+      xhr.timeout = 12000;
+      xhr.onload = function () { fin(xhr.status >= 200 && xhr.status < 300 ? null : 'Error HTTP ' + xhr.status); };
+      xhr.onerror = function () { fin('Bloqueada: sin conexión, CORS o certificado'); };
+      xhr.ontimeout = function () { fin('Sin respuesta en 12 s'); };
+      xhr.send();
+    } catch (e) {
+      fin(e.message);
+    }
+  }
+
+  function hoyISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+  }
+
+  var filasRed = {};
+  function filaRed(clave, nombre) {
+    if (!filasRed[clave]) { filasRed[clave] = fila('g-red', nombre); }
+    return filasRed[clave];
+  }
+
+  function pruebasRed() {
+    var fe = filaRed('estado', 'Estado de la red');
+    fe(navigator.onLine ? 'ok' : 'fallo', (navigator.onLine ? 'Conectado' : 'Sin conexión') + (ultimoEventoRed ? ' · ' + ultimoEventoRed : ''));
+
+    var f1 = filaRed('propio', 'Servidor propio (GitHub Pages)');
+    f1('pendiente', 'Comprobando…');
+    if (location.protocol === 'file:') {
+      f1('info', 'Página abierta como archivo local');
+    } else {
+      peticion(location.href.split('#')[0].split('?')[0] + '?t=' + Date.now(), function (err, xhr, ms) {
+        f1(err ? 'fallo' : 'ok', err ? err : ('HTTPS correcto · ' + ms + ' ms'));
+      });
+    }
+
+    var f2 = filaRed('meteo', 'Meteorología (Open-Meteo)');
+    f2('pendiente', 'Comprobando…');
+    peticion('https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038&current_weather=true&timezone=Europe%2FMadrid', function (err, xhr, ms) {
+      if (err) { f2('fallo', err); return; }
+      try {
+        var c = JSON.parse(xhr.responseText).current_weather;
+        f2('ok', 'Dato real de prueba, Madrid: ' + c.temperature + ' °C · viento ' + c.windspeed + ' km/h · ' + ms + ' ms');
+      } catch (e) {
+        f2('aviso', 'Responde, pero con un formato inesperado');
+      }
+    });
+
+    var f3 = filaRed('luz', 'Electricidad (Red Eléctrica)');
+    f3('pendiente', 'Comprobando…');
+    var h = hoyISO();
+    peticion('https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real?start_date=' + h + 'T00:00&end_date=' + h + 'T23:59&time_trunc=hour', function (err, xhr, ms) {
+      if (err) { f3('fallo', err); return; }
+      try {
+        var inc = JSON.parse(xhr.responseText).included || [];
+        var serie = null;
+        for (var i = 0; i < inc.length; i++) {
+          if (/PVPC/i.test(inc[i].type || '')) { serie = inc[i]; break; }
+        }
+        if (!serie) { serie = inc[0]; }
+        f3('ok', (serie.type || 'Serie') + ': ' + serie.attributes.values.length + ' valores de hoy · ' + ms + ' ms');
+      } catch (e) {
+        f3('aviso', 'Responde, pero con un formato inesperado');
+      }
+    });
+  }
+
+  /* ---------- Audio ---------- */
+  function pruebasAudio() {
+    var g = 'g-audio';
+    var a = document.createElement('audio');
+    var tipos = [
+      ['MP3', 'audio/mpeg'],
+      ['AAC', 'audio/mp4; codecs="mp4a.40.2"'],
+      ['HLS (directo)', 'application/vnd.apple.mpegurl'],
+      ['OGG', 'audio/ogg; codecs="vorbis"']
+    ];
+    for (var i = 0; i < tipos.length; i++) {
+      var r = a.canPlayType ? a.canPlayType(tipos[i][1]) : '';
+      var txt = r === 'probably' ? 'Compatible (muy probable)' : (r === 'maybe' ? 'Compatible (probable)' : 'No compatible');
+      registrar(g, 'Formato ' + tipos[i][0], r ? 'ok' : (tipos[i][0] === 'OGG' ? 'info' : 'aviso'), txt);
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    registrar(g, 'Web Audio', AC ? 'ok' : 'aviso', AC ? 'Disponible' : 'No disponible');
+  }
+
+  /* Genera un tono WAV de 1 segundo sin descargar nada. */
+  function crearWav() {
+    var rate = 8000, n = rate, bytes = [], i, s = '';
+    function u32(v) { bytes.push(v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >> 24) & 255); }
+    function u16(v) { bytes.push(v & 255, (v >> 8) & 255); }
+    function str(t) { for (var k = 0; k < t.length; k++) { bytes.push(t.charCodeAt(k)); } }
+    str('RIFF'); u32(36 + n); str('WAVE'); str('fmt '); u32(16); u16(1); u16(1); u32(rate); u32(rate); u16(1); u16(8);
+    str('data'); u32(n);
+    for (i = 0; i < n; i++) {
+      var env = Math.min(1, i / 400, (n - i) / 400);
+      bytes.push(Math.round(128 + 60 * env * Math.sin(2 * Math.PI * 440 * i / rate)));
+    }
+    for (i = 0; i < bytes.length; i++) { s += String.fromCharCode(bytes[i]); }
+    return 'data:audio/wav;base64,' + btoa(s);
+  }
+
+  var fTono1 = null, fTono2 = null, ctx = null;
+
+  function tonoReproductor() {
+    if (!fTono1) { fTono1 = fila('g-audio', 'Prueba tono (reproductor)'); }
+    fTono1('pendiente', 'Reproduciendo…');
+    try {
+      var au = new Audio(crearWav());
+      au.onended = function () { fTono1('ok', 'Reproducido · ¿se ha oído? (en el Echo si está conectado)'); };
+      au.onerror = function () { fTono1('fallo', 'Error al reproducir'); };
+      var p = au.play();
+      if (p && typeof p.then === 'function') {
+        p.then(null, function (e) { fTono1('fallo', 'Bloqueado: ' + ((e && e.name) || e)); });
+      }
+    } catch (e) {
+      fTono1('fallo', e.message);
+    }
+  }
+
+  function tonoWebAudio() {
+    if (!fTono2) { fTono2 = fila('g-audio', 'Prueba tono (Web Audio)'); }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { fTono2('fallo', 'No disponible'); return; }
+    try {
+      if (!ctx) { ctx = new AC(); }
+      if (ctx.state === 'suspended' && ctx.resume) { ctx.resume(); }
+      var o = ctx.createOscillator();
+      var gn = ctx.createGain();
+      o.frequency.value = 660;
+      gn.gain.value = 0.15;
+      o.connect(gn);
+      gn.connect(ctx.destination);
+      fTono2('pendiente', 'Reproduciendo…');
+      o.onended = function () { fTono2('ok', 'Reproducido · si no se oye, revisa el interruptor lateral de silencio'); };
+      o.start(ctx.currentTime);
+      o.stop(ctx.currentTime + 0.8);
+    } catch (e) {
+      fTono2('fallo', e.message);
+    }
+  }
+
+  /* ---------- Informe ---------- */
+  function generarInforme() {
+    var lineas = ['NEXO HOME · ' + VERSION, 'Fecha: ' + new Date().toString()];
+    for (var gi = 0; gi < GRUPOS.length; gi++) {
+      lineas.push('', '[' + GRUPOS[gi][1] + ']');
+      for (var i = 0; i < resultados.length; i++) {
+        var r = resultados[i];
+        if (r.grupo === GRUPOS[gi][0]) {
+          lineas.push('- ' + r.nombre + ': ' + ETIQ[r.estado] + (r.detalle ? ' · ' + r.detalle : ''));
+        }
+      }
+    }
+    var ta = $('informe');
+    ta.value = lineas.join('\n');
+    var copiado = false;
+    try {
+      ta.focus();
+      ta.setSelectionRange(0, ta.value.length);
+      copiado = document.execCommand('copy');
+      ta.blur();
+    } catch (e) { copiado = false; }
+    texto($('pie'), copiado ? 'Informe copiado. Puedes pegarlo en el chat con Claude.' : 'Selecciona el texto y cópialo, o haz una captura de pantalla.');
+  }
+
+  /* ---------- Arranque ---------- */
+  function ejecutar(nombre, fn) {
+    try { fn(); } catch (e) { registrar('g-js', 'Error interno en ' + nombre, 'fallo', e.message); }
+  }
+
+  tic();
+  setInterval(tic, 1000);
+
+  window.addEventListener('offline', function () {
+    ultimoEventoRed = 'conexión perdida a las ' + horaTexto(new Date());
+    filaRed('estado', 'Estado de la red')('fallo', 'Sin conexión · ' + ultimoEventoRed);
+  });
+  window.addEventListener('online', function () {
+    ultimoEventoRed = 'recuperada a las ' + horaTexto(new Date());
+    setTimeout(pruebasRed, 2000);
+  });
+
+  $('b-red').addEventListener('click', pruebasRed);
+  $('b-tono1').addEventListener('click', tonoReproductor);
+  $('b-tono2').addEventListener('click', tonoWebAudio);
+  $('b-informe').addEventListener('click', generarInforme);
+  $('b-recargar').addEventListener('click', function () { location.reload(); });
+
+  ejecutar('dispositivo', pruebasDispositivo);
+  ejecutar('JavaScript', pruebasJS);
+  ejecutar('CSS', pruebasCSS);
+  ejecutar('almacenamiento', pruebasAlmacenamiento);
+  ejecutar('conexiones', pruebasRed);
+  ejecutar('audio', pruebasAudio);
+
+  texto($('pie'), VERSION + ' · Pulsa los dos botones de tono para probar el audio.');
+})();
+</script>
+</body>
+</html>
