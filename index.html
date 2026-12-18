@@ -195,6 +195,31 @@ svg{display:block;width:100%;height:100%;}
 .marcador{font-size:24px;font-weight:600;white-space:nowrap;}
 .p-nota{font-size:12px;color:#8a929d;margin-top:2px;white-space:nowrap;}
 .dep-pie{flex-shrink:0;margin-top:6px;font-size:13px;color:#7d8590;}
+/* Radio */
+@keyframes pulso{0%,100%{opacity:1;}50%{opacity:.25;}}
+.radio{flex:1;display:flex;flex-direction:column;min-width:0;}
+.radio-cab{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.radio-vol{font-size:16px;color:#9aa1ab;text-align:right;}
+.emisoras{flex:1;display:flex;margin-top:10px;min-height:0;}
+.emisora{flex:1;min-width:0;margin-right:14px;padding:24px 28px;border-radius:24px;display:flex;flex-direction:column;background:#22262c;background:linear-gradient(160deg,#272b32,#1e2126);border:2px solid #2c3038;transition:border-color .3s;}
+.emisora.ultima{margin-right:0;}
+.emisora.activa{border-color:#ff8a65;}
+.em-nombre{font-size:46px;font-weight:700;letter-spacing:.5px;line-height:1.05;}
+.em-sub{font-size:19px;color:#b4bac3;margin-top:6px;}
+.em-nota{font-size:15px;line-height:1.35;color:#7d8590;margin-top:6px;}
+.em-centro{flex:1;display:flex;align-items:center;justify-content:center;}
+.boton-radio{width:150px;height:150px;border-radius:75px;background:#2f6fde;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .2s,transform .12s;}
+.boton-radio:active{transform:scale(.95);}
+.boton-radio.parar{background:#d9534f;}
+.boton-radio svg{width:62px;height:62px;}
+.em-estado{min-height:34px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;color:#c9ced6;}
+.em-estado.vivo{color:#ff6b6b;}
+.em-estado.error{color:#f2c14e;}
+.punto-vivo{width:14px;height:14px;border-radius:7px;background:#ff3b30;margin-right:11px;animation:pulso 1.4s ease-in-out infinite;}
+.em-detalle{min-height:20px;font-size:15px;color:#8a929d;text-align:center;margin-top:4px;}
+.tp-radio{font-size:17px !important;line-height:1.35;color:#b4bac3 !important;}
+.tp-radio b{display:block;font-size:20px;color:#eceef1;font-weight:600;}
+.tp-radio .rojo{color:#ff6b6b;}
 #aviso-act{position:absolute;left:50%;bottom:110px;z-index:20;width:520px;margin-left:-260px;padding:14px 20px;border-radius:14px;background:#2f6fde;color:#fff;font-size:18px;font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s;}
 #aviso-act.visible{opacity:1;visibility:visible;transition:opacity .4s;}
 #aviso-error{display:none;position:absolute;top:70px;left:28px;right:28px;z-index:10;background:#5a1f23;color:#ffd6d6;padding:12px 16px;border-radius:12px;font-size:15px;}
@@ -277,6 +302,33 @@ svg{display:block;width:100%;height:100%;}
         <div class="dep-pie">Datos de Fútbol TV Automático (solo lectura) · horario peninsular · los resultados no son en directo</div>
       </div>
     </section>
+    <section class="vista" id="v-radio">
+      <div class="radio">
+        <div class="radio-cab">
+          <div><div class="luz-tit">Radio deportiva<span>en directo</span></div><div class="luz-fecha">Pulsa el botón para escuchar · solo suena una emisora a la vez</div></div>
+          <div class="radio-vol">Volumen: botones laterales del iPad</div>
+        </div>
+        <div class="emisoras">
+          <div class="emisora" id="em-cope">
+            <div class="em-nombre">COPE</div>
+            <div class="em-sub">Emisión nacional en directo</div>
+            <div class="em-nota">Tiempo de Juego se emite en esta señal en su horario habitual. En otros momentos suena la programación general de COPE.</div>
+            <div class="em-centro"><button class="boton-radio" id="bt-cope"></button></div>
+            <div class="em-estado" id="es-cope">Detenida</div>
+            <div class="em-detalle" id="de-cope">&nbsp;</div>
+          </div>
+          <div class="emisora ultima" id="em-marca">
+            <div class="em-nombre">Radio MARCA</div>
+            <div class="em-sub">Emisión nacional en directo</div>
+            <div class="em-nota">Radio deportiva con programación las 24 horas.</div>
+            <div class="em-centro"><button class="boton-radio" id="bt-marca"></button></div>
+            <div class="em-estado" id="es-marca">Detenida</div>
+            <div class="em-detalle" id="de-marca">&nbsp;</div>
+          </div>
+        </div>
+        <div class="dep-pie">Emisiones oficiales en directo de COPE y Radio MARCA · Nexo Home no añade publicidad · la radio no se inicia sola</div>
+      </div>
+    </section>
   </main>
   <nav class="nav" id="nav"></nav>
 </div>
@@ -286,8 +338,8 @@ svg{display:block;width:100%;height:100%;}
   'use strict';
 
   /* IMPORTANTE: al publicar una versión nueva, cambiar este número Y el de version.json. */
-  var VERSION_APP = '0.5.1';
-  var VERSION = 'v' + VERSION_APP + ' · fase 5.1';
+  var VERSION_APP = '0.6.0';
+  var VERSION = 'v' + VERSION_APP + ' · fase 6';
   var CLAVE_SECCION = 'nexo_seccion';
 
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -308,8 +360,7 @@ svg{display:block;width:100%;height:100%;}
     { id: 'tiempo', nombre: 'Tiempo', titulo: 'Meteorología', icono: 'tiempo', color: '#5aa9ff', fase: 3, real: true },
     { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4, real: true },
     { id: 'futbol', nombre: 'Mi Madrid', titulo: 'Mi Madrid', icono: 'futbol', color: '#4cd27a', fase: 5, real: true, escudo: true },
-    { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6,
-      desc: 'Tiempo de Juego (COPE) y Radio MARCA en directo.' },
+    { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6, real: true },
     { id: 'noche', nombre: 'Noche', titulo: 'Modo nocturno', icono: 'noche', color: '#b39ddb', fase: 7,
       desc: 'Reloj grande sobre fondo negro, con horario automático y activación manual.' }
   ];
@@ -352,6 +403,7 @@ svg{display:block;width:100%;height:100%;}
     vistas.tiempo = $('v-tiempo');
     vistas.luz = $('v-luz');
     vistas.futbol = $('v-dep');
+    vistas.radio = $('v-radio');
 
     for (var i = 0; i < SECCIONES.length; i++) {
       var s = SECCIONES[i];
@@ -1480,6 +1532,174 @@ svg{display:block;width:100%;height:100%;}
     setInterval(revisarDep, 60000);
   }
 
+  /* =====================================================================
+     RADIO · un único elemento <audio> para toda la app (nunca dos a la vez)
+     La reproducción solo empieza por una pulsación (norma de Safari) y nunca
+     se reanuda sola al abrir la app.
+     ===================================================================== */
+  var EMISORAS = {
+    cope: { nombre: 'COPE', urls: ['https://flucast09-h-cloud.flumotion.com/cope/net1.mp3', 'https://flucast09-h-cloud.flumotion.com/cope/net1.aac'] },
+    marca: { nombre: 'Radio MARCA', urls: ['https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL.mp3',
+      'https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONALAAC.aac'] }
+  };
+  var RADIO_ESPERAS = [3, 6, 12, 20, 30];          /* segundos entre reintentos (máx. 5) */
+  var RADIO_ATASCO = 20000;                         /* sin avanzar 20 s → reconectar */
+  var ICONO_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#ffffff"/></svg>';
+  var ICONO_STOP = '<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="#ffffff"/></svg>';
+  var radio = { audio: null, activa: null, estado: 'detenido', intento: 0, iUrl: 0, temp: null, ultimoAvance: 0, detalle: '', paradaUsuario: true };
+
+  function audioRadio() {
+    if (radio.audio) { return radio.audio; }
+    var a = document.createElement('audio');
+    a.preload = 'none';
+    a.addEventListener('playing', function () {
+      if (radio.paradaUsuario) { return; }
+      radio.estado = 'reproduciendo'; radio.intento = 0; radio.detalle = ''; radio.ultimoAvance = Date.now();
+      pintarRadio();
+    });
+    a.addEventListener('timeupdate', function () { radio.ultimoAvance = Date.now(); });
+    a.addEventListener('waiting', function () {
+      if (radio.paradaUsuario || radio.estado === 'detenido') { return; }
+      if (radio.estado === 'reproduciendo') { radio.estado = 'conectando'; radio.detalle = 'Cargando la señal…'; pintarRadio(); }
+    });
+    a.addEventListener('error', function () {
+      if (radio.paradaUsuario || !a.getAttribute('src')) { return; }   /* ignora el «error» al liberar */
+      var c = a.error ? a.error.code : 0;
+      reconectarRadio('código ' + (c || '?'));
+    });
+    a.addEventListener('ended', function () { if (!radio.paradaUsuario && a.getAttribute('src')) { reconectarRadio('la emisión se cortó'); } });
+    a.addEventListener('pause', function () {
+      /* Pausa provocada por iOS (llamada, otra app…), no por el botón. */
+      if (a.ended || a.error) { return; }   /* fin o error de la señal: lo gestionan «ended»/«error» */
+      if (!radio.paradaUsuario && radio.estado === 'reproduciendo') {
+        liberarAudio();
+        radio.estado = 'detenido'; radio.detalle = 'Pausada por el sistema. Pulsa para volver a escuchar.';
+        radio.paradaUsuario = true;
+        pintarRadio();
+      }
+    });
+    document.body.appendChild(a);
+    radio.audio = a;
+    return a;
+  }
+
+  function liberarAudio() {
+    var a = radio.audio;
+    if (!a) { return; }
+    clearTimeout(radio.temp);
+    try { a.pause(); } catch (e) { /* nada */ }
+    a.removeAttribute('src');
+    try { a.load(); } catch (e2) { /* corta la descarga */ }
+  }
+
+  /* Debe llamarse dentro de la pulsación para que Safari permita el sonido. */
+  function sonarRadio() {
+    var a = audioRadio(), em = EMISORAS[radio.activa];
+    clearTimeout(radio.temp);
+    radio.paradaUsuario = false;
+    radio.estado = 'conectando';
+    radio.ultimoAvance = Date.now();
+    a.src = em.urls[radio.iUrl % em.urls.length];
+    try { a.load(); } catch (e) { /* nada */ }
+    var pr;
+    try { pr = a.play(); } catch (e2) { pr = null; reconectarRadio(e2.message); }
+    if (pr && typeof pr.then === 'function') {
+      pr.then(null, function (err) {
+        if (radio.paradaUsuario) { return; }
+        if (err && err.name === 'NotAllowedError') {
+          liberarAudio();
+          radio.paradaUsuario = true; radio.estado = 'detenido';
+          radio.detalle = 'El iPad no ha permitido el sonido. Pulsa de nuevo.';
+          pintarRadio();
+        } else {
+          reconectarRadio(err && err.name ? err.name : 'no se pudo reproducir');
+        }
+      });
+    }
+    pintarRadio();
+  }
+
+  function reconectarRadio(motivo) {
+    if (radio.paradaUsuario || !radio.activa) { return; }
+    if (radio.estado === 'reconectando') { return; }   /* ya hay un reintento programado: no contar dos veces */
+    liberarAudio();
+    if (radio.intento >= RADIO_ESPERAS.length) {
+      radio.estado = 'error';
+      radio.detalle = 'La emisora no responde (' + motivo + '). Pulsa el botón azul para reintentar.';
+      radio.paradaUsuario = true;
+      pintarRadio();
+      return;
+    }
+    var espera = RADIO_ESPERAS[radio.intento];
+    radio.intento++;
+    radio.iUrl++;   /* alterna entre la dirección principal y la alternativa */
+    radio.estado = 'reconectando';
+    radio.detalle = (navigator.onLine === false ? 'Sin conexión a Internet. ' : '') + 'Intento ' + radio.intento + ' de ' + RADIO_ESPERAS.length + ' en ' + espera + ' s';
+    pintarRadio();
+    radio.temp = setTimeout(function () {
+      if (radio.paradaUsuario) { return; }
+      if (navigator.onLine === false) { radio.estado = 'conectando'; reconectarRadio('sin conexión'); return; }
+      sonarRadio();
+    }, espera * 1000);
+  }
+
+  function pulsarRadio(id) {
+    var mismaYActiva = radio.activa === id && (radio.estado === 'reproduciendo' || radio.estado === 'conectando' || radio.estado === 'reconectando');
+    if (mismaYActiva) {
+      radio.paradaUsuario = true;
+      liberarAudio();
+      radio.estado = 'detenido'; radio.detalle = ''; radio.activa = null;
+      pintarRadio();
+      return;
+    }
+    if (radio.activa && radio.activa !== id) { radio.paradaUsuario = true; liberarAudio(); }
+    radio.activa = id; radio.intento = 0; radio.iUrl = 0; radio.detalle = '';
+    sonarRadio();
+  }
+
+  /* Vigilancia: si la señal deja de avanzar, se reconecta. */
+  function vigilarRadio() {
+    if (radio.paradaUsuario || !radio.activa) { return; }
+    if ((radio.estado === 'reproduciendo' || radio.estado === 'conectando') && Date.now() - radio.ultimoAvance > RADIO_ATASCO) {
+      reconectarRadio('la señal se ha detenido');
+    }
+  }
+
+  function pintarRadio() {
+    var ids = ['cope', 'marca'];
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i], activa = radio.activa === id;
+      var est = activa ? radio.estado : 'detenido';
+      var enMarcha = activa && (est === 'reproduciendo' || est === 'conectando' || est === 'reconectando');
+      $('em-' + id).className = 'emisora' + (i === 1 ? ' ultima' : '') + (enMarcha ? ' activa' : '');
+      var b = $('bt-' + id);
+      b.className = 'boton-radio' + (enMarcha ? ' parar' : '');
+      html(b, enMarcha ? ICONO_STOP : ICONO_PLAY);
+      var e = $('es-' + id);
+      if (est === 'reproduciendo') { e.className = 'em-estado vivo'; html(e, '<span class="punto-vivo"></span>EN DIRECTO'); }
+      else if (est === 'conectando') { e.className = 'em-estado'; texto(e, 'Conectando…'); }
+      else if (est === 'reconectando') { e.className = 'em-estado error'; texto(e, 'Reconectando…'); }
+      else if (est === 'error') { e.className = 'em-estado error'; texto(e, 'Error de conexión'); }
+      else { e.className = 'em-estado'; texto(e, 'Detenida'); }
+      html($('de-' + id), id === (radio.activa || radio.ultimaPulsada) && radio.detalle ? escapar(radio.detalle) : '&nbsp;');
+    }
+    /* Tarjeta de Inicio */
+    var p = $('tp-radio');
+    p.className = 'tp-radio';
+    var nombre = radio.activa ? EMISORAS[radio.activa].nombre : '';
+    if (radio.activa && radio.estado === 'reproduciendo') { html(p, '<b class="rojo">● En directo</b>' + nombre + ' · sonando'); }
+    else if (radio.activa && (radio.estado === 'conectando' || radio.estado === 'reconectando')) { html(p, '<b>Conectando…</b>' + nombre); }
+    else if (radio.estado === 'error') { html(p, '<b>Error de conexión</b>Pulsa para reintentar'); }
+    else { html(p, '<b>Detenida</b>COPE y Radio MARCA'); }
+  }
+
+  function iniciarRadio() {
+    $('bt-cope').addEventListener('click', function () { radio.ultimaPulsada = 'cope'; pulsarRadio('cope'); });
+    $('bt-marca').addEventListener('click', function () { radio.ultimaPulsada = 'marca'; pulsarRadio('marca'); });
+    pintarRadio();
+    setInterval(vigilarRadio, 5000);
+  }
+
   /* ---------- Arranque ---------- */
   construir();
   tic();
@@ -1496,6 +1716,7 @@ svg{display:block;width:100%;height:100%;}
     meteo.ultimoIntento = 0;
     luz.ultimo = {};
     setTimeout(revisarLuz, 3500);
+    if (radio.estado === 'reconectando' && !radio.paradaUsuario) { clearTimeout(radio.temp); setTimeout(function () { if (radio.estado === 'reconectando' && !radio.paradaUsuario) { sonarRadio(); } }, 2000); }
     dep.ultimoIntento = 0;
     setTimeout(revisarDep, 6000);
     setTimeout(revisarMeteo, 3000);
@@ -1528,6 +1749,7 @@ svg{display:block;width:100%;height:100%;}
   iniciarMeteo();   /* incluye la primera comprobación de versión */
   iniciarLuz();
   iniciarDep();
+  iniciarRadio();
 })();
 </script>
 </body>
