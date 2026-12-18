@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Nexo Home">
 <meta name="format-detection" content="telephone=no">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nexo Home</title>
 <style>
@@ -104,6 +106,8 @@ svg{display:block;width:100%;height:100%;}
 .nav button.activa{background:#262a31;color:#ffffff;}
 .nav button:active{background:#2c3139;}
 
+#aviso-act{position:absolute;left:50%;bottom:110px;z-index:20;width:520px;margin-left:-260px;padding:14px 20px;border-radius:14px;background:#2f6fde;color:#fff;font-size:18px;font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s;}
+#aviso-act.visible{opacity:1;visibility:visible;transition:opacity .4s;}
 #aviso-error{display:none;position:absolute;top:70px;left:28px;right:28px;z-index:10;background:#5a1f23;color:#ffd6d6;padding:12px 16px;border-radius:12px;font-size:15px;}
 </style>
 </head>
@@ -114,6 +118,7 @@ svg{display:block;width:100%;height:100%;}
     <div class="estado"><span class="punto" id="red-punto"></span><span id="red-texto">Comprobando…</span><span class="sep"></span><span id="hora-mini">--:--</span></div>
   </header>
   <div id="aviso-error"></div>
+  <div id="aviso-act"></div>
   <main id="vistas">
     <section class="vista" id="v-inicio">
       <div class="reloj-panel">
@@ -153,7 +158,9 @@ svg{display:block;width:100%;height:100%;}
 (function () {
   'use strict';
 
-  var VERSION = 'v0.3 · fase 3';
+  /* IMPORTANTE: al publicar una versión nueva, cambiar este número Y el de version.json. */
+  var VERSION_APP = '0.3.1';
+  var VERSION = 'v' + VERSION_APP + ' · fase 3';
   var CLAVE_SECCION = 'nexo_seccion';
 
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -572,6 +579,7 @@ svg{display:block;width:100%;height:100%;}
     var esperaError = meteo.error ? (ahora - meteo.ultimoIntento < REINTENTO) : false;
     if (toca && !esperaError && navigator.onLine !== false) { cargarMeteo(); }
     else { pintarMeteo(); }
+    comprobarVersion(false);
   }
 
   function iniciarMeteo() {
@@ -585,6 +593,116 @@ svg{display:block;width:100%;height:100%;}
     pintarMeteo();
     revisarMeteo();
     setInterval(revisarMeteo, 30000);
+  }
+
+  /* =====================================================================
+     ACTUALIZACIÓN AUTOMÁTICA
+     La app de pantalla de inicio de iOS arranca desde su copia guardada.
+     Solución: comparar con version.json (sin caché) y, si hay una versión
+     mayor, abrir una dirección única (?v=...) que no puede estar en caché.
+     localStorage se conserva porque es el mismo sitio web.
+     ===================================================================== */
+  var CLAVE_ACT = 'nexo_actualizacion';
+  var CADA_VERSION = 15 * 60 * 1000;      /* comprobar cada 15 minutos */
+  var ESPERA_INTENTO = 10 * 60 * 1000;    /* mínimo entre recargas automáticas */
+  var MAX_INTENTOS = 3;                   /* por versión, para evitar bucles */
+  var DESCANSO = 6 * 60 * 60 * 1000;      /* pausa tras 3 intentos fallidos */
+  var act = { ultima: 0, cargando: false };
+
+  function urlBase() { return location.href.split('#')[0].split('?')[0]; }
+
+  function leerJSON(clave) {
+    try { var v = leer(clave); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function borrar(clave) {
+    try { localStorage.removeItem(clave); } catch (e) { /* se ignora */ }
+  }
+
+  function compararVersiones(a, b) {
+    var x = String(a).split('.'), y = String(b).split('.');
+    var n = Math.max(x.length, y.length);
+    for (var i = 0; i < n; i++) {
+      var p = parseInt(x[i] || '0', 10) || 0, q = parseInt(y[i] || '0', 10) || 0;
+      if (p !== q) { return p > q ? 1 : -1; }
+    }
+    return 0;
+  }
+
+  var temporizadorAviso = null;
+  function mostrarAviso(mensaje, ms) {
+    var el = $('aviso-act');
+    texto(el, mensaje);
+    el.className = 'visible';
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(function () { el.className = ''; }, ms || 6000);
+  }
+
+  /* Refresca en segundo plano la copia guardada de la dirección del icono. */
+  function refrescarCopiaGuardada() {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', urlBase(), true);
+      x.setRequestHeader('Cache-Control', 'no-cache');
+      x.setRequestHeader('Pragma', 'no-cache');
+      x.send();
+    } catch (e) { /* no es imprescindible */ }
+  }
+
+  function irAVersion(nueva) {
+    var reg = leerJSON(CLAVE_ACT) || {};
+    var ahora = Date.now();
+    if (reg.objetivo !== nueva) { reg = { objetivo: nueva, intentos: 0, ultimo: 0 }; }
+    if (reg.intentos >= MAX_INTENTOS && ahora - reg.ultimo > DESCANSO) { reg.intentos = 0; }
+    if (reg.intentos >= MAX_INTENTOS) {
+      texto($('version'), 'Nexo Home ' + VERSION + ' · la versión ' + nueva + ' aún no está disponible');
+      return;
+    }
+    if (ahora - reg.ultimo < ESPERA_INTENTO) { return; }
+    reg.intentos++;
+    reg.ultimo = ahora;
+    reg.desde = VERSION_APP;
+    guardar(CLAVE_ACT, JSON.stringify(reg));
+    location.replace(urlBase() + '?v=' + encodeURIComponent(nueva) + '&r=' + ahora);
+  }
+
+  function comprobarVersion(forzar) {
+    if (act.cargando || navigator.onLine === false) { return; }
+    if (!forzar && Date.now() - act.ultima < CADA_VERSION) { return; }
+    act.cargando = true;
+    act.ultima = Date.now();
+    var xhr = new XMLHttpRequest();
+    function fin() { act.cargando = false; }
+    try {
+      xhr.open('GET', 'version.json?t=' + Date.now(), true);
+      xhr.timeout = 15000;
+      xhr.onload = function () {
+        fin();
+        if (xhr.status !== 200) { return; }
+        var j = null;
+        try { j = JSON.parse(xhr.responseText); } catch (e) { return; }
+        if (j && typeof j.version === 'string' && compararVersiones(j.version, VERSION_APP) > 0) {
+          irAVersion(j.version);
+        }
+      };
+      xhr.onerror = fin;
+      xhr.ontimeout = fin;
+      xhr.send();
+    } catch (e) {
+      fin();
+    }
+  }
+
+  /* Al arrancar: si venimos de una actualización, avisar y limpiar. */
+  function revisarTrasActualizar() {
+    var reg = leerJSON(CLAVE_ACT);
+    if (!reg || !reg.objetivo) { return; }
+    if (compararVersiones(VERSION_APP, reg.objetivo) >= 0) {
+      if (reg.desde && reg.desde !== VERSION_APP) {
+        mostrarAviso('Nexo Home actualizado a la versión ' + VERSION_APP, 7000);
+      }
+      borrar(CLAVE_ACT);
+      refrescarCopiaGuardada();
+    }
   }
 
   /* ---------- Arranque ---------- */
@@ -611,14 +729,16 @@ svg{display:block;width:100%;height:100%;}
 
   var pulsacion = null;
   $('marca').addEventListener('touchstart', function () {
-    pulsacion = setTimeout(function () { location.reload(); }, 2000);
+    /* Mantener pulsado «NEXO HOME» 2 s: carga forzada sin caché (conserva los datos). */
+    pulsacion = setTimeout(function () { location.replace(urlBase() + '?r=' + Date.now()); }, 2000);
   });
   $('marca').addEventListener('touchend', function () { clearTimeout(pulsacion); });
 
   var guardada = leer(CLAVE_SECCION);
   ir(guardada && vistas[guardada] ? guardada : 'inicio');
 
-  iniciarMeteo();
+  revisarTrasActualizar();
+  iniciarMeteo();   /* incluye la primera comprobación de versión */
 })();
 </script>
 </body>
