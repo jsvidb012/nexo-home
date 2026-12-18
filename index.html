@@ -38,7 +38,7 @@ svg{display:block;width:100%;height:100%;}
 
 /* Inicio */
 .reloj-panel{width:46%;display:flex;flex-direction:column;justify-content:center;padding-right:26px;}
-.hora-grande{font-size:150px;font-weight:200;line-height:1;letter-spacing:-4px;white-space:nowrap;}
+.hora-grande{font-size:140px;font-weight:200;line-height:1;letter-spacing:-4px;white-space:nowrap;}
 .seg{font-size:40px;font-weight:300;color:#6f7782;margin-left:14px;letter-spacing:0;}
 #fecha-grande{font-size:30px;color:#b4bac3;margin-top:14px;}
 .version{font-size:14px;color:#565d67;margin-top:30px;}
@@ -106,6 +106,59 @@ svg{display:block;width:100%;height:100%;}
 .nav button.activa{background:#262a31;color:#ffffff;}
 .nav button:active{background:#2c3139;}
 
+/* Electricidad */
+.luz-izq{width:55%;flex-shrink:0;margin-right:14px;display:flex;flex-direction:column;}
+.luz-cab{height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.luz-tit{font-size:22px;font-weight:600;}
+.luz-tit span{font-size:15px;font-weight:500;color:#7d8590;margin-left:6px;}
+.luz-fecha{font-size:15px;color:#9aa1ab;margin-top:2px;}
+.selector{display:flex;background:#22262c;border:1px solid #2c3038;border-radius:13px;padding:3px;}
+.selector button{padding:9px 22px;border-radius:10px;font-size:17px;font-weight:600;color:#9aa1ab;}
+.selector button.activa{background:#2f6fde;color:#ffffff;}
+.selector button.no-disp{color:#5c636d;}
+.selector button.activa.no-disp{background:#3a3f47;color:#c9ced6;}
+.luz-ahora{height:122px;flex-shrink:0;margin-top:6px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;}
+.l-etq{font-size:16px;color:#9aa1ab;}
+.l-precio{font-size:64px;font-weight:300;line-height:1.05;letter-spacing:-1px;white-space:nowrap;}
+.l-precio small{font-size:20px;color:#9aa1ab;margin-left:8px;letter-spacing:0;}
+.l-dcha{text-align:right;}
+.nivel{display:inline-block;padding:8px 18px;border-radius:999px;font-size:17px;font-weight:700;}
+.nivel.barato{background:#1f3a2a;color:#4cd27a;}
+.nivel.medio{background:#3a331c;color:#f2c14e;}
+.nivel.caro{background:#3d2224;color:#ff6b6b;}
+.l-comp{font-size:15px;color:#9aa1ab;margin-top:8px;white-space:nowrap;}
+.luz-resumen{height:86px;flex-shrink:0;margin-top:10px;display:flex;}
+.mini{flex:1;margin-right:10px;padding:11px 16px;border-radius:18px;}
+.mini.ultima{margin-right:0;}
+.mini b{display:block;font-size:12px;font-weight:600;letter-spacing:1px;color:#7d8590;text-transform:uppercase;}
+.mini span{display:block;font-size:25px;margin-top:3px;}
+.mini i{display:block;font-style:normal;font-size:14px;color:#8a929d;margin-top:1px;}
+.c-barato{color:#4cd27a;}.c-medio{color:#f2c14e;}.c-caro{color:#ff6b6b;}
+.luz-graf{flex:1;margin-top:10px;padding:16px 14px 6px;display:flex;flex-direction:column;border-radius:18px;}
+.barras{flex:1;display:flex;align-items:flex-end;}
+.lbar{flex:1;margin:0 1.5px;border-radius:3px 3px 0 0;min-height:3px;position:relative;opacity:.78;}
+.lbar.barato{background:#4cd27a;}.lbar.medio{background:#f2c14e;}.lbar.caro{background:#ff6b6b;}
+.lbar.ahora{opacity:1;box-shadow:0 0 0 2px #ffffff;}
+.lbar.ahora:after{content:'';position:absolute;top:-13px;left:50%;margin-left:-4px;width:8px;height:8px;border-radius:4px;background:#ffffff;}
+.ejes{height:20px;flex-shrink:0;display:flex;padding-top:4px;}
+.ejes span{flex:1;margin:0 1.5px;font-size:12px;color:#7d8590;text-align:center;white-space:nowrap;overflow:visible;}
+.luz-pie{flex-shrink:0;margin-top:8px;font-size:13px;line-height:1.35;color:#7d8590;}
+.l-estado{display:flex;align-items:center;font-size:14px;color:#a3aab4;margin-bottom:2px;}
+.luz-der{flex:1;min-width:0;padding:14px 14px 10px;display:flex;flex-direction:column;}
+.luz-der .met-titulo{padding:0 4px 8px;}
+.lista{flex:1;display:flex;}
+.col{flex:1;margin-right:8px;display:flex;flex-direction:column;}
+.col.ultima{margin-right:0;}
+.hfila{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;padding:0 9px 0 8px;margin-bottom:4px;border-radius:9px;border-left:4px solid #3a3f47;background:#1c1f24;font-size:17px;white-space:nowrap;}
+.hfila.barato{border-left-color:#4cd27a;}.hfila.medio{border-left-color:#f2c14e;}.hfila.caro{border-left-color:#ff6b6b;}
+.hfila .hh{font-size:14px;color:#a3aab4;margin-right:6px;}
+.hfila .hh sup{font-size:10px;margin-left:2px;}
+.hfila.ahora{background:#eceef1;color:#16181c;font-weight:700;}
+.hfila.ahora .hh{color:#16181c;}
+.hfila.ahora .pv{color:#16181c;}
+.hfila.hueco{visibility:hidden;}
+.vacio-luz{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;line-height:1.45;color:#8a929d;padding:0 24px;}
+.dato-luz{font-size:38px;font-weight:400;}
 #aviso-act{position:absolute;left:50%;bottom:110px;z-index:20;width:520px;margin-left:-260px;padding:14px 20px;border-radius:14px;background:#2f6fde;color:#fff;font-size:18px;font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s;}
 #aviso-act.visible{opacity:1;visibility:visible;transition:opacity .4s;}
 #aviso-error{display:none;position:absolute;top:70px;left:28px;right:28px;z-index:10;background:#5a1f23;color:#ffd6d6;padding:12px 16px;border-radius:12px;font-size:15px;}
@@ -150,6 +203,30 @@ svg{display:block;width:100%;height:100%;}
         <div class="tarjeta met-dias"><div class="met-titulo">Próximos 7 días</div><div id="m-dias" style="flex:1;display:flex;flex-direction:column;"><div class="vacio">Sin datos todavía</div></div></div>
       </div>
     </section>
+
+    <section class="vista" id="v-luz">
+      <div class="luz-izq">
+        <div class="luz-cab">
+          <div><div class="luz-tit">Electricidad<span>PVPC península</span></div><div class="luz-fecha" id="l-fecha">&nbsp;</div></div>
+          <div class="selector"><button id="b-hoy">Hoy</button><button id="b-man">Mañana</button></div>
+        </div>
+        <div class="tarjeta luz-ahora">
+          <div><div class="l-etq" id="l-etq">Cargando…</div><div class="l-precio"><span id="l-precio">—</span><small>€/kWh</small></div></div>
+          <div class="l-dcha"><div class="nivel" id="l-nivel"></div><div class="l-comp" id="l-comp"></div></div>
+        </div>
+        <div class="luz-resumen">
+          <div class="tarjeta mini"><b>Media del día</b><span id="l-media">—</span><i>€/kWh</i></div>
+          <div class="tarjeta mini"><b>Más barata</b><span id="l-min" class="c-barato">—</span><i id="l-min-s">&nbsp;</i></div>
+          <div class="tarjeta mini ultima"><b>Más cara</b><span id="l-max" class="c-caro">—</span><i id="l-max-s">&nbsp;</i></div>
+        </div>
+        <div class="tarjeta luz-graf" id="l-graf"><div class="barras" id="l-barras"></div><div class="ejes" id="l-ejes"></div></div>
+        <div class="luz-pie">
+          <div class="l-estado"><span class="punto medio" id="l-punto"></span><span id="l-estado">Conectando con Red Eléctrica…</span></div>
+          <div>Término de energía del PVPC 2.0TD, sin impuestos. Incluye: energía, peajes y cargos. No incluye: término de potencia, impuesto eléctrico, IVA ni alquiler del contador.</div>
+        </div>
+      </div>
+      <div class="tarjeta luz-der"><div class="met-titulo">Precio hora a hora · €/kWh</div><div class="lista" id="l-lista"></div></div>
+    </section>
   </main>
   <nav class="nav" id="nav"></nav>
 </div>
@@ -159,8 +236,8 @@ svg{display:block;width:100%;height:100%;}
   'use strict';
 
   /* IMPORTANTE: al publicar una versión nueva, cambiar este número Y el de version.json. */
-  var VERSION_APP = '0.3.2';
-  var VERSION = 'v' + VERSION_APP + ' · fase 3';
+  var VERSION_APP = '0.4.0';
+  var VERSION = 'v' + VERSION_APP + ' · fase 4';
   var CLAVE_SECCION = 'nexo_seccion';
 
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -179,8 +256,7 @@ svg{display:block;width:100%;height:100%;}
   var SECCIONES = [
     { id: 'inicio', nombre: 'Inicio', icono: 'inicio', color: '#eceef1' },
     { id: 'tiempo', nombre: 'Tiempo', titulo: 'Meteorología', icono: 'tiempo', color: '#5aa9ff', fase: 3, real: true },
-    { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4,
-      desc: 'Precio PVPC de la hora actual, horas más baratas y más caras, y gráfico del día.' },
+    { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4, real: true },
     { id: 'futbol', nombre: 'Fútbol', titulo: 'Fútbol TV', icono: 'futbol', color: '#4cd27a', fase: 5,
       desc: 'Partidos, horarios, competiciones y canales de televisión, en modo solo lectura.' },
     { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6,
@@ -225,6 +301,7 @@ svg{display:block;width:100%;height:100%;}
     var main = $('vistas');
     vistas.inicio = $('v-inicio');
     vistas.tiempo = $('v-tiempo');
+    vistas.luz = $('v-luz');
 
     for (var i = 0; i < SECCIONES.length; i++) {
       var s = SECCIONES[i];
@@ -280,6 +357,7 @@ svg{display:block;width:100%;height:100%;}
     }
     seccionActual = id;
     guardar(CLAVE_SECCION, id);
+    if (id === 'luz' && luz.fechaHoy) { pintarLuz(); }
   }
 
   /* ---------- Reloj ---------- */
@@ -290,6 +368,7 @@ svg{display:block;width:100%;height:100%;}
     texto($('ss'), dos(d.getSeconds()));
     texto($('hora-mini'), hhmm);
     texto($('fecha-grande'), DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]);
+    comprobarCambioHora(d);
     setTimeout(tic, 1000 - (Date.now() % 1000) + 15);
   }
 
@@ -705,6 +784,334 @@ svg{display:block;width:100%;height:100%;}
     }
   }
 
+  /* =====================================================================
+     ELECTRICIDAD · PVPC 2.0TD península
+     Fuente: Red Eléctrica de España, REData (apidatos.ree.es), sin clave.
+     Precios en €/MWh en origen; se muestran en €/kWh con 4 decimales.
+     ===================================================================== */
+  var LUZ_URL = 'https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real';
+  var LUZ_GEO = '&geo_trunc=electric_system&geo_limit=peninsular&geo_ids=8741';
+  var CLAVE_LUZ = 'nexo_luz_v1';
+  var LUZ_HORA_MANANA = 20;                  /* REE publica hacia las 20:15 */
+  var LUZ_REINTENTO_MANANA = 5 * 60 * 1000;  /* cada 5 min mientras falten */
+  var LUZ_MAX_RAPIDOS = 36;                  /* 3 horas a ritmo rápido… */
+  var LUZ_REINTENTO_LENTO = 30 * 60 * 1000;  /* …y después cada 30 min */
+  var LUZ_REINTENTO_ERROR = 2 * 60 * 1000;   /* si faltan los de hoy */
+  var NIVEL_TXT = { barato: 'Económico', medio: 'Intermedio', caro: 'Caro' };
+
+  var luz = { dias: {}, cargando: false, usarGeo: true, vista: 'hoy', intentos: {}, ultimo: {}, error: {}, fechaHoy: '' };
+
+  function diasLuz(clave) { return luz.dias[clave] ? luz.dias[clave].horas : null; }
+  function diaCompleto(h) { return !!h && h.length >= 23 && h.length <= 25; }
+  function fmtPrecio(mwh) { return (mwh / 1000).toFixed(4).replace('.', ','); }
+  function fechaMas(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function fechaLarga(clave) {
+    var p = clave.split('-');
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+  }
+
+  /* "2026-12-18T00:00:00.000+01:00" → milisegundos UTC, sin new Date(texto). */
+  function epochDe(dt) {
+    var y = parseInt(dt.substr(0, 4), 10), mo = parseInt(dt.substr(5, 2), 10), d = parseInt(dt.substr(8, 2), 10);
+    var h = parseInt(dt.substr(11, 2), 10), mi = parseInt(dt.substr(14, 2), 10);
+    var m = dt.match(/([+-])(\d{2}):?(\d{2})$/);
+    var off = m ? (m[1] === '-' ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3], 10)) : 0;
+    return Date.UTC(y, mo - 1, d, h, mi) - off * 60000;
+  }
+
+  /* Extrae la serie PVPC y la agrupa por horas (media si llegan cuartos de hora). */
+  function procesarLuz(json, clave) {
+    var inc = (json && json.included) || [], serie = null, i;
+    for (i = 0; i < inc.length; i++) {
+      var tt = (inc[i].type || '') + ' ' + ((inc[i].attributes && inc[i].attributes.title) || '');
+      if (/PVPC/i.test(tt)) { serie = inc[i]; break; }
+    }
+    if (!serie || !serie.attributes || !serie.attributes.values) { return null; }
+    var vals = serie.attributes.values, grupos = {}, orden = [];
+    for (i = 0; i < vals.length; i++) {
+      var v = vals[i];
+      if (!v || typeof v.value !== 'number' || typeof v.datetime !== 'string') { continue; }
+      if (v.datetime.substr(0, 10) !== clave) { continue; }
+      var e = epochDe(v.datetime);
+      var eh = e - (e % 3600000);
+      var k = String(eh);
+      if (!grupos[k]) { grupos[k] = { e: eh, h: v.datetime.substr(11, 2), s: 0, n: 0 }; orden.push(k); }
+      grupos[k].s += v.value;
+      grupos[k].n++;
+    }
+    var horas = [];
+    for (i = 0; i < orden.length; i++) {
+      var g = grupos[orden[i]];
+      horas.push({ e: g.e, h: g.h, v: Math.round(g.s / g.n * 1000) / 1000 });
+    }
+    horas.sort(function (a, b) { return a.e - b.e; });
+    return horas;
+  }
+
+  function guardarLuz() { guardar(CLAVE_LUZ, JSON.stringify({ dias: luz.dias })); }
+  function podarLuz() {
+    var hoy = claveFecha(new Date());
+    for (var k in luz.dias) {
+      if (luz.dias.hasOwnProperty(k) && k < hoy) { delete luz.dias[k]; }
+    }
+  }
+
+  function pedirLuz(clave, esHoy) {
+    luz.cargando = true;
+    luz.ultimo[clave] = Date.now();
+    luz.intentos[clave] = (luz.intentos[clave] || 0) + 1;
+    pintarLuz();
+    var url = LUZ_URL + '?start_date=' + clave + 'T00:00&end_date=' + clave + 'T23:59&time_trunc=hour' + (luz.usarGeo ? LUZ_GEO : '');
+    var xhr = new XMLHttpRequest();
+    var hecho = false;
+    function fin(err, horas) {
+      if (hecho) { return; }
+      hecho = true;
+      luz.cargando = false;
+      if (err) {
+        luz.error[clave] = err;
+      } else {
+        luz.error[clave] = '';
+        luz.dias[clave] = { horas: horas, obtenido: Date.now() };
+        podarLuz();
+        guardarLuz();
+        if (esHoy) { setTimeout(revisarLuz, 1500); }   /* enlaza con los de mañana si toca */
+      }
+      pintarLuz();
+    }
+    try {
+      xhr.open('GET', url, true);
+      xhr.timeout = 20000;
+      xhr.onload = function () {
+        if (xhr.status !== 200) {
+          /* Si el filtro geográfico no fuese aceptado, se repite sin él (la serie por defecto es peninsular). */
+          if (esHoy && luz.usarGeo && xhr.status >= 400 && xhr.status < 500) {
+            luz.usarGeo = false;
+            luz.ultimo[clave] = 0;
+            setTimeout(revisarLuz, 1000);
+          }
+          fin(esHoy ? 'error ' + xhr.status : 'pendiente');
+          return;
+        }
+        var j = null;
+        try { j = JSON.parse(xhr.responseText); } catch (e) { j = null; }
+        var h = j ? procesarLuz(j, clave) : null;
+        if (diaCompleto(h)) { fin(null, h); }
+        else { fin(esHoy ? (j ? 'datos incompletos' : 'respuesta no válida') : 'pendiente'); }
+      };
+      xhr.onerror = function () { fin('sin conexión'); };
+      xhr.ontimeout = function () { fin('el servicio no responde'); };
+      xhr.send();
+    } catch (e) {
+      fin(e.message);
+    }
+  }
+
+  function esperaManana(clave) {
+    return (luz.intentos[clave] || 0) >= LUZ_MAX_RAPIDOS ? LUZ_REINTENTO_LENTO : LUZ_REINTENTO_MANANA;
+  }
+
+  /* Decide si hace falta consultar. Una sola petición a la vez. */
+  function revisarLuz() {
+    var ahora = new Date();
+    var hoy = claveFecha(ahora), manana = claveFecha(fechaMas(ahora, 1));
+    if (hoy !== luz.fechaHoy) {
+      /* Cambio de día: los precios de «mañana» pasan a ser los de hoy. */
+      luz.fechaHoy = hoy;
+      luz.vista = 'hoy';
+      luz.intentos = {}; luz.ultimo = {}; luz.error = {};
+      podarLuz();
+      guardarLuz();
+    }
+    if (!luz.cargando && navigator.onLine !== false) {
+      var t = Date.now();
+      if (!diaCompleto(diasLuz(hoy))) {
+        if (t - (luz.ultimo[hoy] || 0) >= (luz.error[hoy] ? LUZ_REINTENTO_ERROR : 0)) { pedirLuz(hoy, true); return; }
+      } else if (ahora.getHours() >= LUZ_HORA_MANANA && !diaCompleto(diasLuz(manana))) {
+        if (t - (luz.ultimo[manana] || 0) >= esperaManana(manana)) { pedirLuz(manana, false); return; }
+      }
+    }
+    pintarLuz();
+  }
+
+  function estadisticas(horas, t) {
+    var orden = [], i, n = horas.length, suma = 0, iMin = 0, iMax = 0, iAct = -1;
+    for (i = 0; i < n; i++) {
+      orden.push(horas[i].v);
+      suma += horas[i].v;
+      if (horas[i].v < horas[iMin].v) { iMin = i; }
+      if (horas[i].v > horas[iMax].v) { iMax = i; }
+      if (t >= horas[i].e && t < horas[i].e + 3600000) { iAct = i; }
+    }
+    orden.sort(function (a, b) { return a - b; });
+    return { bajo: orden[Math.floor(n / 3)], alto: orden[Math.floor(2 * n / 3)], media: suma / n, iMin: iMin, iMax: iMax, iAct: iAct };
+  }
+  function nivelDe(v, st) { return v < st.bajo ? 'barato' : (v >= st.alto ? 'caro' : 'medio'); }
+  function etiquetaHora(horas, i) {
+    return horas[i].h + ':00' + (i > 0 && horas[i - 1].h === horas[i].h ? ' (2.ª)' : '');
+  }
+  function finHora(horas, i) {
+    return i + 1 < horas.length ? etiquetaHora(horas, i + 1) : dos((parseInt(horas[i].h, 10) + 1) % 24) + ':00';
+  }
+
+  function pintarLuz() {
+    var ahora = new Date(), t = ahora.getTime();
+    var hoy = claveFecha(ahora), manana = claveFecha(fechaMas(ahora, 1));
+    var hHoy = diasLuz(hoy), hMan = diasLuz(manana);
+    var okHoy = diaCompleto(hHoy), okMan = diaCompleto(hMan);
+    var verHoy = luz.vista === 'hoy';
+    var clave = verHoy ? hoy : manana;
+    var horas = verHoy ? hHoy : hMan;
+    var ok = verHoy ? okHoy : okMan;
+
+    $('b-hoy').className = verHoy ? 'activa' : '';
+    $('b-man').className = (verHoy ? '' : 'activa') + (okMan ? '' : ' no-disp');
+    texto($('l-fecha'), fechaLarga(clave));
+
+    /* Estado y fuente */
+    var punto = 'punto', estado = '';
+    if (ok) {
+      estado = 'Red Eléctrica (REData) · precios de ' + (verHoy ? 'hoy' : 'mañana') + ' obtenidos a las ' + horaCorta(new Date(luz.dias[clave].obtenido));
+      if (verHoy && !okMan && ahora.getHours() >= LUZ_HORA_MANANA) { estado += ' · mañana: pendiente'; }
+      else if (verHoy && okMan) { estado += ' · mañana: disponible'; }
+    } else if (verHoy) {
+      punto = luz.error[hoy] ? 'punto off' : 'punto medio';
+      estado = luz.cargando ? 'Consultando Red Eléctrica…' : (luz.error[hoy] ? 'Sin precios de hoy (' + luz.error[hoy] + ') · reintentando' : 'Conectando con Red Eléctrica…');
+    } else {
+      punto = 'punto medio';
+      estado = 'Precios de mañana pendientes de publicación';
+    }
+    $('l-punto').className = punto;
+    texto($('l-estado'), estado);
+
+    pintarTeselaLuz(hHoy, okHoy, okMan, t);
+
+    if (!ok) {
+      var msg;
+      if (verHoy) {
+        msg = luz.error[hoy] ? 'No se han podido obtener los precios de hoy.<br>Se reintentará automáticamente cada 2 minutos.' : 'Cargando los precios de hoy…';
+      } else if (ahora.getHours() < LUZ_HORA_MANANA) {
+        msg = 'Red Eléctrica publica los precios de mañana hacia las 20:15.<br>Nexo Home los consultará a partir de las 20:00.';
+      } else if (luz.cargando) {
+        msg = 'Consultando los precios de mañana…';
+      } else {
+        var prox = new Date((luz.ultimo[manana] || t) + esperaManana(manana));
+        msg = 'Los precios de mañana aún no están publicados.<br>Próxima comprobación a las ' + horaCorta(prox) + '.';
+      }
+      texto($('l-etq'), verHoy ? 'Ahora' : 'Mañana');
+      texto($('l-precio'), '—');
+      $('l-precio').className = '';
+      $('l-nivel').className = 'nivel';
+      texto($('l-nivel'), '');
+      texto($('l-comp'), '');
+      texto($('l-media'), '—'); texto($('l-min'), '—'); texto($('l-max'), '—');
+      html($('l-min-s'), '&nbsp;'); html($('l-max-s'), '&nbsp;');
+      html($('l-barras'), '<div class="vacio-luz">' + msg + '</div>');
+      html($('l-ejes'), '');
+      html($('l-lista'), '<div class="vacio-luz">' + msg + '</div>');
+      return;
+    }
+
+    var st = estadisticas(horas, t);
+    var iAct = verHoy ? st.iAct : -1;
+
+    /* Tarjeta principal */
+    if (iAct >= 0) {
+      var va = horas[iAct].v, nv = nivelDe(va, st);
+      var dif = Math.round((va / st.media - 1) * 100);
+      texto($('l-etq'), 'Ahora · ' + etiquetaHora(horas, iAct) + ' – ' + finHora(horas, iAct));
+      texto($('l-precio'), fmtPrecio(va));
+      $('l-precio').className = 'c-' + nv;
+      $('l-nivel').className = 'nivel ' + nv;
+      texto($('l-nivel'), NIVEL_TXT[nv]);
+      texto($('l-comp'), dif === 0 ? 'Igual que la media del día' : (Math.abs(dif) + ' % ' + (dif < 0 ? 'por debajo' : 'por encima') + ' de la media'));
+    } else {
+      texto($('l-etq'), (verHoy ? 'Hoy' : 'Mañana') + ' · precio medio del día');
+      texto($('l-precio'), fmtPrecio(st.media));
+      $('l-precio').className = '';
+      $('l-nivel').className = 'nivel';
+      texto($('l-nivel'), '');
+      texto($('l-comp'), horas.length + ' horas');
+    }
+
+    /* Resumen */
+    texto($('l-media'), fmtPrecio(st.media));
+    texto($('l-min'), fmtPrecio(horas[st.iMin].v));
+    texto($('l-min-s'), etiquetaHora(horas, st.iMin) + ' – ' + finHora(horas, st.iMin));
+    texto($('l-max'), fmtPrecio(horas[st.iMax].v));
+    texto($('l-max-s'), etiquetaHora(horas, st.iMax) + ' – ' + finHora(horas, st.iMax));
+
+    /* Gráfico de barras */
+    /* Alturas en píxeles: Safari 12 resuelve mal los porcentajes dentro de Flexbox. */
+    var i, max = horas[st.iMax].v, base = Math.min(0, horas[st.iMin].v), rango = (max - base) || 1;
+    var disp = $('l-barras').offsetHeight - 16;
+    var b = '', ej = '';
+    for (i = 0; i < horas.length; i++) {
+      var frac = (horas[i].v - base) / rango;
+      var alto = disp > 20 ? Math.max(3, Math.round(frac * disp)) + 'px' : Math.max(2, frac * 100).toFixed(1) + '%';
+      b += '<div class="lbar ' + nivelDe(horas[i].v, st) + (i === iAct ? ' ahora' : '') + '" style="height:' + alto + '"></div>';
+      var repetida = i > 0 && horas[i - 1].h === horas[i].h;
+      ej += '<span>' + (parseInt(horas[i].h, 10) % 3 === 0 && !repetida ? horas[i].h + 'h' : '') + '</span>';
+    }
+    html($('l-barras'), b);
+    html($('l-ejes'), ej);
+
+    /* Listado en tres columnas (8+8+8; 9+8+8 o 8+8+7 en cambios de hora) */
+    var n = horas.length, base3 = Math.floor(n / 3), resto = n % 3;
+    var tam = [base3 + (resto > 0 ? 1 : 0), base3 + (resto > 1 ? 1 : 0), base3];
+    var filas = tam[0];
+    var l = '', k = 0;
+    for (var c = 0; c < 3; c++) {
+      l += '<div class="col' + (c === 2 ? ' ultima' : '') + '">';
+      for (var r = 0; r < filas; r++) {
+        if (r >= tam[c]) { l += '<div class="hfila hueco"></div>'; continue; }
+        l += '<div class="hfila ' + nivelDe(horas[k].v, st) + (k === iAct ? ' ahora' : '') +
+          '"><span class="hh">' + horas[k].h + ':00' + (k > 0 && horas[k - 1].h === horas[k].h ? '<sup>2.ª</sup>' : '') +
+          '</span><span class="pv">' + fmtPrecio(horas[k].v) + '</span></div>';
+        k++;
+      }
+      l += '</div>';
+    }
+    html($('l-lista'), l);
+  }
+
+  function pintarTeselaLuz(hHoy, okHoy, okMan, t) {
+    var dato = $('td-luz'), p = $('tp-luz');
+    if (!okHoy) {
+      texto(dato, '');
+      html(p, luz.error[claveFecha(new Date())] ? 'Sin precios de hoy<br>Reintentando…' : 'Cargando precios…');
+      return;
+    }
+    var st = estadisticas(hHoy, t);
+    if (st.iAct < 0) { texto(dato, ''); html(p, 'Precios de hoy disponibles'); return; }
+    var nv = nivelDe(hHoy[st.iAct].v, st);
+    texto(dato, fmtPrecio(hHoy[st.iAct].v));
+    dato.className = 'tesela-dato dato-luz c-' + nv;
+    html(p, '€/kWh · ' + NIVEL_TXT[nv] + '<br>Más barata ' + hHoy[st.iMin].h + 'h · ' + fmtPrecio(hHoy[st.iMin].v) + '<br>' +
+      (okMan ? 'Mañana disponible' : 'Actualizado ' + horaCorta(new Date(luz.dias[claveFecha(new Date())].obtenido))));
+  }
+
+  var horaAnterior = -1;
+  function comprobarCambioHora(d) {
+    var h = d.getHours();
+    if (h === horaAnterior) { return; }
+    var primera = horaAnterior === -1;
+    horaAnterior = h;
+    if (!primera) { revisarLuz(); }
+  }
+
+  function iniciarLuz() {
+    var g = leerJSON(CLAVE_LUZ);
+    if (g && g.dias) { luz.dias = g.dias; }
+    luz.fechaHoy = claveFecha(new Date());
+    podarLuz();
+    $('b-hoy').addEventListener('click', function () { luz.vista = 'hoy'; pintarLuz(); });
+    $('b-man').addEventListener('click', function () { luz.vista = 'manana'; pintarLuz(); });
+    revisarLuz();
+    setInterval(revisarLuz, 30000);
+  }
+
   /* ---------- Arranque ---------- */
   construir();
   tic();
@@ -719,10 +1126,12 @@ svg{display:block;width:100%;height:100%;}
     pintarRed('Reconectado a las ' + horaCorta());
     temporizadorRed = setTimeout(function () { pintarRed(); }, 15000);
     meteo.ultimoIntento = 0;
+    luz.ultimo = {};
+    setTimeout(revisarLuz, 3500);
     setTimeout(revisarMeteo, 3000);
   });
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { revisarMeteo(); }
+    if (!document.hidden) { revisarMeteo(); revisarLuz(); }
   });
 
   document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
@@ -739,6 +1148,7 @@ svg{display:block;width:100%;height:100%;}
 
   revisarTrasActualizar();
   iniciarMeteo();   /* incluye la primera comprobación de versión */
+  iniciarLuz();
 })();
 </script>
 </body>
