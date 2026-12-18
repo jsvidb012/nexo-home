@@ -159,6 +159,27 @@ svg{display:block;width:100%;height:100%;}
 .hfila.hueco{visibility:hidden;}
 .vacio-luz{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;line-height:1.45;color:#8a929d;padding:0 24px;}
 .dato-luz{font-size:38px;font-weight:400;}
+/* Deportes */
+.dep{flex:1;min-width:0;display:flex;flex-direction:column;}
+.dep-cab{height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.dep-est{flex:1;display:flex;align-items:center;justify-content:flex-end;margin-right:16px;font-size:14px;color:#a3aab4;text-align:right;}
+.dep-lista{flex:1;margin-top:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.comp{margin-bottom:8px;}
+.comp-cab{display:flex;align-items:center;padding:6px 4px 7px;font-size:14px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#9aa1ab;}
+.comp-cab .ico{width:18px;height:18px;margin-right:9px;}
+.comp-cab i{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;color:#6f7782;margin-left:8px;}
+.partidos{display:flex;flex-wrap:wrap;justify-content:space-between;}
+.partido{width:49.4%;margin-bottom:8px;padding:11px 16px;display:flex;align-items:center;border-radius:16px;background:#22262c;background:linear-gradient(160deg,#272b32,#1e2126);border:1px solid #2c3038;}
+.p-hora{width:80px;flex-shrink:0;font-size:27px;font-weight:300;}
+.p-hora.tbc{font-size:14px;line-height:1.25;color:#8a929d;}
+.p-eq{flex:1;min-width:0;}
+.p-eq div{font-size:19px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.p-tv{font-size:14px !important;color:#8ab4f8;margin-top:3px;}
+.p-tv.tbc{color:#7d8590;}
+.p-res{flex-shrink:0;margin-left:10px;text-align:right;}
+.marcador{font-size:24px;font-weight:600;white-space:nowrap;}
+.p-nota{font-size:12px;color:#8a929d;margin-top:2px;white-space:nowrap;}
+.dep-pie{flex-shrink:0;margin-top:6px;font-size:13px;color:#7d8590;}
 #aviso-act{position:absolute;left:50%;bottom:110px;z-index:20;width:520px;margin-left:-260px;padding:14px 20px;border-radius:14px;background:#2f6fde;color:#fff;font-size:18px;font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s;}
 #aviso-act.visible{opacity:1;visibility:visible;transition:opacity .4s;}
 #aviso-error{display:none;position:absolute;top:70px;left:28px;right:28px;z-index:10;background:#5a1f23;color:#ffd6d6;padding:12px 16px;border-radius:12px;font-size:15px;}
@@ -227,6 +248,18 @@ svg{display:block;width:100%;height:100%;}
       </div>
       <div class="tarjeta luz-der"><div class="met-titulo">Precio hora a hora · €/kWh</div><div class="lista" id="l-lista"></div></div>
     </section>
+
+    <section class="vista" id="v-dep">
+      <div class="dep">
+        <div class="dep-cab">
+          <div><div class="luz-tit">Deportes<span>Fútbol y baloncesto</span></div><div class="luz-fecha" id="d-fecha">&nbsp;</div></div>
+          <div class="dep-est"><span class="punto medio" id="d-punto"></span><span id="d-estado">Cargando…</span></div>
+          <div class="selector"><button id="d-hoy">Hoy</button><button id="d-man">Mañana</button></div>
+        </div>
+        <div class="dep-lista desplazable" id="d-lista"></div>
+        <div class="dep-pie">Datos de Fútbol TV Automático (solo lectura) · horario peninsular · los resultados no son en directo</div>
+      </div>
+    </section>
   </main>
   <nav class="nav" id="nav"></nav>
 </div>
@@ -236,8 +269,8 @@ svg{display:block;width:100%;height:100%;}
   'use strict';
 
   /* IMPORTANTE: al publicar una versión nueva, cambiar este número Y el de version.json. */
-  var VERSION_APP = '0.4.0';
-  var VERSION = 'v' + VERSION_APP + ' · fase 4';
+  var VERSION_APP = '0.5.0';
+  var VERSION = 'v' + VERSION_APP + ' · fase 5';
   var CLAVE_SECCION = 'nexo_seccion';
 
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -257,8 +290,7 @@ svg{display:block;width:100%;height:100%;}
     { id: 'inicio', nombre: 'Inicio', icono: 'inicio', color: '#eceef1' },
     { id: 'tiempo', nombre: 'Tiempo', titulo: 'Meteorología', icono: 'tiempo', color: '#5aa9ff', fase: 3, real: true },
     { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4, real: true },
-    { id: 'futbol', nombre: 'Fútbol', titulo: 'Fútbol TV', icono: 'futbol', color: '#4cd27a', fase: 5,
-      desc: 'Partidos, horarios, competiciones y canales de televisión, en modo solo lectura.' },
+    { id: 'futbol', nombre: 'Deportes', titulo: 'Deportes', icono: 'futbol', color: '#4cd27a', fase: 5, real: true },
     { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6,
       desc: 'Tiempo de Juego (COPE) y Radio MARCA en directo.' },
     { id: 'noche', nombre: 'Noche', titulo: 'Modo nocturno', icono: 'noche', color: '#b39ddb', fase: 7,
@@ -302,6 +334,7 @@ svg{display:block;width:100%;height:100%;}
     vistas.inicio = $('v-inicio');
     vistas.tiempo = $('v-tiempo');
     vistas.luz = $('v-luz');
+    vistas.futbol = $('v-dep');
 
     for (var i = 0; i < SECCIONES.length; i++) {
       var s = SECCIONES[i];
@@ -358,6 +391,7 @@ svg{display:block;width:100%;height:100%;}
     seccionActual = id;
     guardar(CLAVE_SECCION, id);
     if (id === 'luz' && luz.fechaHoy) { pintarLuz(); }
+    if (id === 'futbol' && dep) { pintarDep(); }
   }
 
   /* ---------- Reloj ---------- */
@@ -1098,7 +1132,7 @@ svg{display:block;width:100%;height:100%;}
     if (h === horaAnterior) { return; }
     var primera = horaAnterior === -1;
     horaAnterior = h;
-    if (!primera) { revisarLuz(); }
+    if (!primera) { revisarLuz(); pintarDep(); }
   }
 
   function iniciarLuz() {
@@ -1110,6 +1144,272 @@ svg{display:block;width:100%;height:100%;}
     $('b-man').addEventListener('click', function () { luz.vista = 'manana'; pintarLuz(); });
     revisarLuz();
     setInterval(revisarLuz, 30000);
+  }
+
+  /* =====================================================================
+     DEPORTES · lectura de Fútbol TV Automático (mismo dominio, solo lectura)
+     Se descarga data/snapshot.json, se extraen hoy, mañana y pasado mañana
+     y solo se guarda ese extracto (clave propia nexo_dep_v1).
+     Nunca se leen ni escriben las claves «futbol-tv-…» de esa aplicación.
+     ===================================================================== */
+  var DEP_URL = 'https://jsvidb012.github.io/futbol-tv-automatico/data/snapshot.json';
+  var CLAVE_DEP = 'nexo_dep_v1';
+  var DEP_NORMAL = 3 * 60 * 60 * 1000;      /* comprobación ordinaria: cada 3 h */
+  var DEP_ESPERA = 20 * 60 * 1000;          /* 21:00–01:00 si falta el snapshot del día */
+  var DEP_ERROR = 2 * 60 * 1000;            /* reintento tras un error */
+  var DEP_DURACION = 150 * 60 * 1000;       /* duración estimada de un partido */
+  var COMPETICIONES = [
+    ['laliga', 'LaLiga', 'futbol'], ['champions', 'Champions League', 'futbol'], ['copa', 'Copa del Rey', 'futbol'],
+    ['segunda', 'Segunda Federación Grupo 1', 'futbol'], ['acb', 'Liga ACB', 'basket'], ['euro', 'Euroliga', 'basket']
+  ];
+  var ICONO_BASKET = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>';
+
+  var dep = { datos: null, cargando: false, ultimoIntento: 0, error: '', vista: 'hoy' };
+
+  function escapar(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fechaCorta(ms) {
+    var d = new Date(ms);
+    return d.getDate() + '/' + dos(d.getMonth() + 1) + ' a las ' + horaCorta(d);
+  }
+
+  /* Convierte el snapshot completo en un extracto pequeño de 3 días. */
+  function extraerDep(snap, lastMod) {
+    if (!snap || typeof snap !== 'object' || !snap.matches || typeof snap.matches !== 'object') { return null; }
+    var hoy = new Date();
+    var claves = [claveFecha(hoy), claveFecha(fechaMas(hoy, 1)), claveFecha(fechaMas(hoy, 2))];
+    var dias = {}, i, j;
+    for (i = 0; i < claves.length; i++) { dias[claves[i]] = []; }
+    for (i = 0; i < COMPETICIONES.length; i++) {
+      var lista = snap.matches[COMPETICIONES[i][0]];
+      if (!lista || !lista.length) { continue; }
+      for (j = 0; j < lista.length; j++) {
+        var m = lista[j];
+        if (!m || m.dateApproximate || typeof m.home !== 'string' || typeof m.away !== 'string') { continue; }
+        var e = (typeof m.start === 'string' && m.start.length >= 16) ? epochDe(m.start) : null;
+        var dia = e !== null ? claveFecha(new Date(e)) : (typeof m.day === 'string' ? m.day : '');
+        if (!dias[dia]) { continue; }
+        var canales = [];
+        if (m.channels && m.channels.length) {
+          for (var k = 0; k < m.channels.length; k++) {
+            if (typeof m.channels[k] === 'string' && m.channels[k]) { canales.push(m.channels[k]); }
+          }
+        }
+        var res = (m.score && m.score.length === 2 && m.score[0] !== null && m.score[1] !== null && m.score[0] !== undefined) ? [m.score[0], m.score[1]] : null;
+        dias[dia].push({ c: COMPETICIONES[i][0], h: m.home, a: m.away, e: e, r: typeof m.round === 'string' ? m.round : '', tv: canales, s: res });
+      }
+    }
+    for (var d in dias) {
+      if (dias.hasOwnProperty(d)) {
+        dias[d].sort(function (x, y) {
+          return (x.e === null ? 9e15 : x.e) - (y.e === null ? 9e15 : y.e);
+        });
+      }
+    }
+    var comprobado = (typeof snap.checked === 'string' && snap.checked.length >= 16) ? epochDe(snap.checked) : null;
+    return { comprobado: comprobado, lastMod: lastMod || '', obtenido: Date.now(), dias: dias };
+  }
+
+  function pedirDep(lastModPrevio) {
+    dep.cargando = true;
+    dep.ultimoIntento = Date.now();
+    pintarDep();
+    /* 1) HEAD barato: si el archivo no ha cambiado, no se descargan ~1 MB. */
+    var cab = new XMLHttpRequest();
+    var hecho = false;
+    function descargar() {
+      if (hecho) { return; }
+      hecho = true;
+      var xhr = new XMLHttpRequest();
+      var fin = false;
+      function terminar(err, extracto) {
+        if (fin) { return; }
+        fin = true;
+        dep.cargando = false;
+        if (err) { dep.error = err; }
+        else {
+          dep.error = '';
+          dep.datos = extracto;
+          guardar(CLAVE_DEP, JSON.stringify(extracto));
+        }
+        pintarDep();
+      }
+      try {
+        xhr.open('GET', DEP_URL + '?t=' + Date.now(), true);
+        xhr.timeout = 45000;
+        xhr.onload = function () {
+          if (xhr.status !== 200) { terminar('error ' + xhr.status); return; }
+          var snap = null;
+          try { snap = JSON.parse(xhr.responseText); } catch (e) { snap = null; }
+          var ex = extraerDep(snap, xhr.getResponseHeader('Last-Modified'));
+          snap = null;   /* liberar memoria del archivo completo */
+          if (ex) { terminar(null, ex); } else { terminar('formato desconocido'); }
+        };
+        xhr.onerror = function () { terminar('sin conexión'); };
+        xhr.ontimeout = function () { terminar('el servidor no responde'); };
+        xhr.send();
+      } catch (e) {
+        terminar(e.message);
+      }
+    }
+    if (!lastModPrevio) { descargar(); return; }
+    try {
+      cab.open('HEAD', DEP_URL + '?t=' + Date.now(), true);
+      cab.timeout = 15000;
+      cab.onload = function () {
+        var lm = cab.getResponseHeader('Last-Modified');
+        if (cab.status === 200 && lm && lm === lastModPrevio && dep.datos) {
+          hecho = true;
+          dep.cargando = false;
+          dep.error = '';
+          dep.datos.obtenido = Date.now();
+          guardar(CLAVE_DEP, JSON.stringify(dep.datos));
+          pintarDep();
+        } else {
+          descargar();
+        }
+      };
+      cab.onerror = descargar;
+      cab.ontimeout = descargar;
+      cab.send();
+    } catch (e) {
+      descargar();
+    }
+  }
+
+  function revisarDep() {
+    if (dep.cargando || navigator.onLine === false) { pintarDep(); return; }
+    var ahora = new Date(), t = ahora.getTime(), h = ahora.getHours();
+    var d = dep.datos;
+    var espera;
+    if (!d) {
+      espera = dep.error ? DEP_ERROR : 0;
+    } else if (dep.error) {
+      espera = DEP_ERROR;
+    } else {
+      /* Fútbol TV Automático se regenera una vez al día (≈ 21:13–22:30 en invierno). */
+      var antiguo = !d.comprobado || (t - d.comprobado > 20 * 60 * 60 * 1000);
+      espera = (antiguo && (h >= 21 || h < 1)) ? DEP_ESPERA : DEP_NORMAL;
+      /* El extracto debe cubrir hoy y mañana. */
+      if (!d.dias[claveFecha(ahora)] || !d.dias[claveFecha(fechaMas(ahora, 1))]) { espera = 0; }
+    }
+    var referencia = d && !dep.error ? d.obtenido : dep.ultimoIntento;
+    if (t - (referencia || 0) >= espera) {
+      pedirDep(d && !dep.error ? d.lastMod : (d ? d.lastMod : ''));
+      return;
+    }
+    pintarDep();
+  }
+
+  function resultadoDe(p, t, comprobado) {
+    if (p.s) {
+      var finalizado = p.e !== null && comprobado && comprobado >= p.e + DEP_DURACION;
+      return '<div class="marcador">' + escapar(p.s[0]) + ' – ' + escapar(p.s[1]) + '</div><div class="p-nota">' +
+        (finalizado ? 'Resultado' : 'Marcador a las ' + (comprobado ? horaCorta(new Date(comprobado)) : '—') + ' · no en directo') + '</div>';
+    }
+    if (p.e !== null && t >= p.e && t < p.e + DEP_DURACION) { return '<div class="p-nota">En juego<br>sin marcador en directo</div>'; }
+    if (p.e !== null && t >= p.e + DEP_DURACION) { return '<div class="p-nota">Resultado<br>no disponible</div>'; }
+    return '';
+  }
+
+  function pintarDep() {
+    var ahora = new Date(), t = ahora.getTime();
+    var hoy = claveFecha(ahora), manana = claveFecha(fechaMas(ahora, 1));
+    var verHoy = dep.vista === 'hoy';
+    var clave = verHoy ? hoy : manana;
+    var d = dep.datos;
+    var lista = d && d.dias ? d.dias[clave] : null;
+
+    $('d-hoy').className = verHoy ? 'activa' : '';
+    $('d-man').className = verHoy ? '' : 'activa';
+    texto($('d-fecha'), fechaLarga(clave));
+
+    /* Estado */
+    var punto = 'punto', estado;
+    if (!d) {
+      punto = dep.error ? 'punto off' : 'punto medio';
+      estado = dep.cargando ? 'Descargando la agenda…' : (dep.error ? 'Sin datos (' + dep.error + ') · reintentando' : 'Cargando…');
+    } else {
+      var edad = d.comprobado ? t - d.comprobado : 0;
+      estado = 'Datos de ' + (d.comprobado ? fechaCorta(d.comprobado) : 'fecha desconocida');
+      if (edad > 54 * 3600000) { punto = 'punto off'; estado += ' · desactualizados'; }
+      else if (edad > 30 * 3600000) { punto = 'punto medio'; estado += ' · pendiente de la actualización diaria'; }
+      if (dep.cargando) { estado += ' · comprobando…'; }
+      else if (dep.error) { punto = 'punto medio'; estado += ' · sin conexión'; }
+    }
+    $('d-punto').className = punto;
+    texto($('d-estado'), estado);
+
+    pintarTeselaDep(d, hoy, manana, t);
+
+    var cont = $('d-lista');
+    if (!lista) {
+      html(cont, '<div class="vacio-luz">' + (d ? 'Los datos guardados no incluyen este día.<br>Se actualizarán en la próxima descarga.' :
+        (dep.error ? 'No se ha podido descargar la agenda.<br>Se reintentará automáticamente.' : 'Descargando la agenda deportiva…')) + '</div>');
+      return;
+    }
+    if (!lista.length) {
+      html(cont, '<div class="vacio-luz">No hay partidos ' + (verHoy ? 'hoy' : 'mañana') +
+        ' en LaLiga, Champions League, Copa del Rey,<br>Segunda Federación Grupo 1, Liga ACB ni Euroliga.</div>');
+      return;
+    }
+
+    /* Agrupar por competición; grupos ordenados por su primer partido. */
+    var grupos = {}, orden = [], i;
+    for (i = 0; i < lista.length; i++) {
+      if (!grupos[lista[i].c]) { grupos[lista[i].c] = []; orden.push(lista[i].c); }
+      grupos[lista[i].c].push(lista[i]);
+    }
+    var h = '';
+    for (i = 0; i < orden.length; i++) {
+      var info = null;
+      for (var k = 0; k < COMPETICIONES.length; k++) { if (COMPETICIONES[k][0] === orden[i]) { info = COMPETICIONES[k]; } }
+      var ps = grupos[orden[i]];
+      h += '<div class="comp"><div class="comp-cab"><span class="ico" style="color:' + (info[2] === 'basket' ? '#ff8a65' : '#4cd27a') + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        (info[2] === 'basket' ? ICONO_BASKET : ICONOS.futbol) + '</svg></span>' + escapar(info[1]) +
+        '<i>' + (ps[0].r ? escapar(ps[0].r) + ' · ' : '') + ps.length + (ps.length === 1 ? ' partido' : ' partidos') + '</i></div><div class="partidos">';
+      for (var j = 0; j < ps.length; j++) {
+        var pa = ps[j];
+        h += '<div class="partido">' +
+          (pa.e !== null ? '<div class="p-hora">' + horaCorta(new Date(pa.e)) + '</div>' : '<div class="p-hora tbc">Hora por<br>confirmar</div>') +
+          '<div class="p-eq"><div>' + escapar(pa.h) + '</div><div>' + escapar(pa.a) + '</div>' +
+          '<div class="p-tv' + (pa.tv.length ? '' : ' tbc') + '">' + (pa.tv.length ? escapar(pa.tv.join(' · ')) : 'Canal por confirmar') + '</div></div>' +
+          '<div class="p-res">' + resultadoDe(pa, t, d.comprobado) + '</div></div>';
+      }
+      h += '</div></div>';
+    }
+    html(cont, h);
+  }
+
+  function pintarTeselaDep(d, hoy, manana, t) {
+    var dato = $('td-futbol'), p = $('tp-futbol');
+    if (!d || !d.dias || !d.dias[hoy]) {
+      texto(dato, '');
+      html(p, dep.error ? 'Sin conexión con la agenda' : 'Cargando agenda…');
+      return;
+    }
+    var lh = d.dias[hoy], lm = d.dias[manana] || [];
+    var prox = null;
+    for (var i = 0; i < lh.length; i++) { if (lh[i].e !== null && lh[i].e + 15 * 60000 > t) { prox = lh[i]; break; } }
+    dato.className = 'tesela-dato dato-luz';
+    if (prox) {
+      texto(dato, horaCorta(new Date(prox.e)));
+      html(p, escapar(prox.h) + ' – ' + escapar(prox.a) + '<br>Hoy ' + lh.length + ' · mañana ' + lm.length + ' partidos');
+    } else {
+      texto(dato, '');
+      html(p, (lh.length ? 'Hoy: ' + lh.length + ' partidos (sin más pendientes)' : 'Hoy no hay partidos') + '<br>Mañana: ' + lm.length + (lm.length === 1 ? ' partido' : ' partidos'));
+    }
+  }
+
+  function iniciarDep() {
+    var g = leerJSON(CLAVE_DEP);
+    if (g && g.dias && typeof g.obtenido === 'number') { dep.datos = g; }
+    $('d-hoy').addEventListener('click', function () { dep.vista = 'hoy'; pintarDep(); $('d-lista').scrollTop = 0; });
+    $('d-man').addEventListener('click', function () { dep.vista = 'manana'; pintarDep(); $('d-lista').scrollTop = 0; });
+    revisarDep();
+    setInterval(revisarDep, 60000);
   }
 
   /* ---------- Arranque ---------- */
@@ -1128,13 +1428,23 @@ svg{display:block;width:100%;height:100%;}
     meteo.ultimoIntento = 0;
     luz.ultimo = {};
     setTimeout(revisarLuz, 3500);
+    dep.ultimoIntento = 0;
+    setTimeout(revisarDep, 6000);
     setTimeout(revisarMeteo, 3000);
   });
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { revisarMeteo(); revisarLuz(); }
+    if (!document.hidden) { revisarMeteo(); revisarLuz(); revisarDep(); }
   });
 
-  document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  /* Evita el rebote de la página, salvo dentro de listas desplazables. */
+  document.addEventListener('touchmove', function (e) {
+    var n = e.target;
+    while (n && n !== document) {
+      if (typeof n.className === 'string' && n.className.indexOf('desplazable') >= 0) { return; }
+      n = n.parentNode;
+    }
+    e.preventDefault();
+  }, { passive: false });
 
   var pulsacion = null;
   $('marca').addEventListener('touchstart', function () {
@@ -1149,6 +1459,7 @@ svg{display:block;width:100%;height:100%;}
   revisarTrasActualizar();
   iniciarMeteo();   /* incluye la primera comprobación de versión */
   iniciarLuz();
+  iniciarDep();
 })();
 </script>
 </body>
