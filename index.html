@@ -159,24 +159,39 @@ svg{display:block;width:100%;height:100%;}
 .hfila.hueco{visibility:hidden;}
 .vacio-luz{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;line-height:1.45;color:#8a929d;padding:0 24px;}
 .dato-luz{font-size:38px;font-weight:400;}
-/* Deportes */
+/* Mi Madrid */
+.escudo{display:inline-block;}
+.escudo img{display:block;width:100%;height:100%;}
 .dep{flex:1;min-width:0;display:flex;flex-direction:column;}
-.dep-cab{height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
-.dep-est{flex:1;display:flex;align-items:center;justify-content:flex-end;margin-right:16px;font-size:14px;color:#a3aab4;text-align:right;}
-.dep-lista{flex:1;margin-top:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-.comp{margin-bottom:8px;}
-.comp-cab{display:flex;align-items:center;padding:6px 4px 7px;font-size:14px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#9aa1ab;}
-.comp-cab .ico{width:18px;height:18px;margin-right:9px;}
-.comp-cab i{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;color:#6f7782;margin-left:8px;}
-.partidos{display:flex;flex-wrap:wrap;justify-content:space-between;}
-.partido{width:49.4%;margin-bottom:8px;padding:11px 16px;display:flex;align-items:center;border-radius:16px;background:#22262c;background:linear-gradient(160deg,#272b32,#1e2126);border:1px solid #2c3038;}
-.p-hora{width:80px;flex-shrink:0;font-size:27px;font-weight:300;}
-.p-hora.tbc{font-size:14px;line-height:1.25;color:#8a929d;}
-.p-eq{flex:1;min-width:0;}
-.p-eq div{font-size:19px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.p-tv{font-size:14px !important;color:#8ab4f8;margin-top:3px;}
-.p-tv.tbc{color:#7d8590;}
-.p-res{flex-shrink:0;margin-left:10px;text-align:right;}
+.dep-cab{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.mm-titulo{display:flex;align-items:center;}
+.mm-titulo .escudo{width:44px;height:44px;margin-right:14px;}
+.dep-est{display:flex;align-items:center;font-size:15px;color:#a3aab4;text-align:right;}
+.mm-cols{flex:1;display:flex;margin-top:8px;min-height:0;}
+.mm-col{flex:1;min-width:0;display:flex;flex-direction:column;margin-right:14px;}
+.mm-col.ultima{margin-right:0;}
+.mm-cab{display:flex;align-items:center;padding:0 4px 8px;font-size:17px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#c9ced6;}
+.mm-cab .ico{width:24px;height:24px;margin-right:10px;}
+.mm-lista{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.mm-p{display:flex;align-items:center;padding:16px 18px;margin-bottom:10px;border-radius:18px;background:#22262c;background:linear-gradient(160deg,#272b32,#1e2126);border:1px solid #2c3038;}
+.mm-p.pasado{opacity:.55;}
+.mm-p.proximo{border-color:#5aa9ff;}
+.mm-cuando{width:172px;flex-shrink:0;padding-right:12px;}
+.mm-hora{font-size:48px;font-weight:300;line-height:1;}
+.mm-hora.tbc{font-size:17px;line-height:1.25;color:#f2c14e;font-weight:500;}
+.mm-dia{font-size:18px;color:#b4bac3;margin-top:6px;white-space:nowrap;}
+.mm-info{flex:1;min-width:0;}
+.mm-rival{font-size:26px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mm-comp b{color:#d6d9dd;font-weight:600;}
+.mm-comp{font-size:17px;color:#9aa1ab;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mm-tv{font-size:17px;line-height:1.3;color:#8ab4f8;margin-top:4px;max-height:44px;overflow:hidden;}
+.mm-tv.tbc{color:#f2c14e;}
+.mm-res{flex-shrink:0;margin-left:10px;text-align:right;}
+.mm-vacio{border-radius:18px;border:1px dashed #3a3f47;padding:28px 18px;text-align:center;font-size:19px;color:#8a929d;}
+.tesela .ico.escudo{width:62px;height:62px;}
+.tp-madrid{font-size:17px !important;line-height:1.35;color:#b4bac3 !important;}
+.tp-madrid b{display:block;font-size:20px;color:#eceef1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tesela.madrid h3{font-size:22px;}
 .marcador{font-size:24px;font-weight:600;white-space:nowrap;}
 .p-nota{font-size:12px;color:#8a929d;margin-top:2px;white-space:nowrap;}
 .dep-pie{flex-shrink:0;margin-top:6px;font-size:13px;color:#7d8590;}
@@ -252,11 +267,13 @@ svg{display:block;width:100%;height:100%;}
     <section class="vista" id="v-dep">
       <div class="dep">
         <div class="dep-cab">
-          <div><div class="luz-tit">Deportes<span>Fútbol y baloncesto</span></div><div class="luz-fecha" id="d-fecha">&nbsp;</div></div>
+          <div class="mm-titulo"><span class="escudo"></span><div><div class="luz-tit">Mi Madrid<span>próximos 5 días</span></div><div class="luz-fecha">Real Madrid · fútbol y baloncesto</div></div></div>
           <div class="dep-est"><span class="punto medio" id="d-punto"></span><span id="d-estado">Cargando…</span></div>
-          <div class="selector"><button id="d-hoy">Hoy</button><button id="d-man">Mañana</button></div>
         </div>
-        <div class="dep-lista desplazable" id="d-lista"></div>
+        <div class="mm-cols">
+          <div class="mm-col"><div class="mm-cab"><span class="ico" style="color:#4cd27a" id="mm-ico-f"></span>Fútbol</div><div class="mm-lista desplazable" id="mm-futbol"></div></div>
+          <div class="mm-col ultima"><div class="mm-cab"><span class="ico" style="color:#ff8a65" id="mm-ico-b"></span>Baloncesto</div><div class="mm-lista desplazable" id="mm-basket"></div></div>
+        </div>
         <div class="dep-pie">Datos de Fútbol TV Automático (solo lectura) · horario peninsular · los resultados no son en directo</div>
       </div>
     </section>
@@ -269,8 +286,8 @@ svg{display:block;width:100%;height:100%;}
   'use strict';
 
   /* IMPORTANTE: al publicar una versión nueva, cambiar este número Y el de version.json. */
-  var VERSION_APP = '0.5.0';
-  var VERSION = 'v' + VERSION_APP + ' · fase 5';
+  var VERSION_APP = '0.5.1';
+  var VERSION = 'v' + VERSION_APP + ' · fase 5.1';
   var CLAVE_SECCION = 'nexo_seccion';
 
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -290,7 +307,7 @@ svg{display:block;width:100%;height:100%;}
     { id: 'inicio', nombre: 'Inicio', icono: 'inicio', color: '#eceef1' },
     { id: 'tiempo', nombre: 'Tiempo', titulo: 'Meteorología', icono: 'tiempo', color: '#5aa9ff', fase: 3, real: true },
     { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4, real: true },
-    { id: 'futbol', nombre: 'Deportes', titulo: 'Deportes', icono: 'futbol', color: '#4cd27a', fase: 5, real: true },
+    { id: 'futbol', nombre: 'Mi Madrid', titulo: 'Mi Madrid', icono: 'futbol', color: '#4cd27a', fase: 5, real: true, escudo: true },
     { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6,
       desc: 'Tiempo de Juego (COPE) y Radio MARCA en directo.' },
     { id: 'noche', nombre: 'Noche', titulo: 'Modo nocturno', icono: 'noche', color: '#b39ddb', fase: 7,
@@ -340,7 +357,7 @@ svg{display:block;width:100%;height:100%;}
       var s = SECCIONES[i];
 
       var b = document.createElement('button');
-      b.innerHTML = '<span class="ico">' + svg(s.icono) + '</span>' + s.nombre;
+      b.innerHTML = (s.escudo ? '<span class="ico escudo"></span>' : '<span class="ico">' + svg(s.icono) + '</span>') + s.nombre;
       b.setAttribute('data-id', s.id);
       b.addEventListener('click', alPulsar);
       nav.appendChild(b);
@@ -362,10 +379,11 @@ svg{display:block;width:100%;height:100%;}
 
       if (s.id !== 'noche') {
         var t = document.createElement('button');
-        t.className = 'tesela';
+        t.className = 'tesela' + (s.escudo ? ' madrid' : '');
         t.setAttribute('data-id', s.id);
         t.innerHTML =
-          '<span class="tesela-arriba"><span class="ico" id="ti-' + s.id + '" style="color:' + s.color + '">' + svg(s.icono) + '</span>' +
+          '<span class="tesela-arriba">' + (s.escudo ? '<span class="ico escudo" id="ti-' + s.id + '"></span>' :
+          '<span class="ico" id="ti-' + s.id + '" style="color:' + s.color + '">' + svg(s.icono) + '</span>') +
           '<span class="tesela-dato" id="td-' + s.id + '"></span></span>' +
           '<span><h3>' + s.titulo + '</h3><p id="tp-' + s.id + '">' +
           (s.real ? 'Cargando datos…' : 'Disponible en la fase ' + s.fase) + '</p></span>';
@@ -1147,24 +1165,34 @@ svg{display:block;width:100%;height:100%;}
   }
 
   /* =====================================================================
-     DEPORTES · lectura de Fútbol TV Automático (mismo dominio, solo lectura)
-     Se descarga data/snapshot.json, se extraen hoy, mañana y pasado mañana
-     y solo se guarda ese extracto (clave propia nexo_dep_v1).
-     Nunca se leen ni escriben las claves «futbol-tv-…» de esa aplicación.
+     MI MADRID · Real Madrid de fútbol y baloncesto (primeros equipos)
+     Fuente: snapshot.json de Fútbol TV Automático (mismo dominio, solo lectura).
+     Todo el filtrado se hace aquí. Nunca se leen ni escriben sus claves «futbol-tv-…».
      ===================================================================== */
   var DEP_URL = 'https://jsvidb012.github.io/futbol-tv-automatico/data/snapshot.json';
-  var CLAVE_DEP = 'nexo_dep_v1';
-  var DEP_NORMAL = 3 * 60 * 60 * 1000;      /* comprobación ordinaria: cada 3 h */
-  var DEP_ESPERA = 20 * 60 * 1000;          /* 21:00–01:00 si falta el snapshot del día */
-  var DEP_ERROR = 2 * 60 * 1000;            /* reintento tras un error */
-  var DEP_DURACION = 150 * 60 * 1000;       /* duración estimada de un partido */
+  var CLAVE_DEP = 'nexo_madrid_v1';
+  var CLAVE_ESCUDO = 'nexo_escudo_v1';
+  var DEP_DIAS = 5;                         /* hoy + 4 días */
+  var DEP_NORMAL = 3 * 60 * 60 * 1000;
+  var DEP_ESPERA = 20 * 60 * 1000;
+  var DEP_ERROR = 2 * 60 * 1000;
+  var DEP_DURACION = 150 * 60 * 1000;
+  /* [clave en el snapshot, nombre, deporte] */
   var COMPETICIONES = [
-    ['laliga', 'LaLiga', 'futbol'], ['champions', 'Champions League', 'futbol'], ['copa', 'Copa del Rey', 'futbol'],
-    ['segunda', 'Segunda Federación Grupo 1', 'futbol'], ['acb', 'Liga ACB', 'basket'], ['euro', 'Euroliga', 'basket']
+    ['laliga', 'LaLiga', 'futbol', 'LaLiga'], ['copa', 'Copa del Rey', 'futbol', 'Copa'], ['champions', 'Champions League', 'futbol', 'Champions'],
+    ['euro', 'Euroliga', 'basket', 'Euroliga'], ['acb', 'Liga Endesa (ACB)', 'basket', 'ACB']
   ];
+  /* Lista cerrada de nombres del primer equipo (comprobados en el JSON real). */
+  var NOMBRES_MADRID = { 'real madrid': true, 'real madrid cf': true, 'real madrid c.f.': true, 'real madrid baloncesto': true };
   var ICONO_BASKET = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>';
+  /* Emblema propio y neutro (no es el escudo oficial). */
+  var EMBLEMA = '<svg viewBox="0 0 64 64"><path d="M32 4l24 8v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#f4f5f7"/>' +
+    '<path d="M32 9l19 6.4V30c0 12-8 20.2-19 24.5C21 50.2 13 42 13 30V15.4z" fill="none" stroke="#c9ced6" stroke-width="1.6"/>' +
+    '<circle cx="32" cy="31" r="10.5" fill="none" stroke="#2a2e35" stroke-width="2.6"/>' +
+    '<path d="M32 25.5l4.4 3.2-1.7 5.2h-5.4l-1.7-5.2z" fill="#2a2e35"/></svg>';
+  var MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
-  var dep = { datos: null, cargando: false, ultimoIntento: 0, error: '', vista: 'hoy' };
+  var dep = { datos: null, cargando: false, ultimoIntento: 0, error: '', escudo: '' };
 
   function escapar(t) {
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1173,20 +1201,52 @@ svg{display:block;width:100%;height:100%;}
     var d = new Date(ms);
     return d.getDate() + '/' + dos(d.getMonth() + 1) + ' a las ' + horaCorta(d);
   }
+  function normalizar(t) {
+    return String(t).toLowerCase()
+      .replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u')
+      .replace(/\s+/g, ' ').replace(/^\s|\s$/g, '');
+  }
+  function esMadrid(nombre) { return NOMBRES_MADRID.hasOwnProperty(normalizar(nombre)); }
 
-  /* Convierte el snapshot completo en un extracto pequeño de 3 días. */
+  /* ---------- Escudo: emblema propio o imagen opcional «escudo.png» del repositorio ---------- */
+  function aplicarEscudo() {
+    var els = document.querySelectorAll('.escudo');
+    var contenido = dep.escudo ? '<img src="' + dep.escudo + '" alt="">' : EMBLEMA;
+    for (var i = 0; i < els.length; i++) { els[i].innerHTML = contenido; }
+  }
+  function cargarEscudoOpcional() {
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var lado = 160, c = document.createElement('canvas');
+        var k = Math.min(lado / img.width, lado / img.height);
+        c.width = lado; c.height = lado;
+        c.getContext('2d').drawImage(img, (lado - img.width * k) / 2, (lado - img.height * k) / 2, img.width * k, img.height * k);
+        var url = c.toDataURL('image/png');
+        if (url && url.length > 100 && url !== dep.escudo) {
+          dep.escudo = url;
+          guardar(CLAVE_ESCUDO, url);
+          aplicarEscudo();
+        }
+      } catch (e) { /* se mantiene el emblema */ }
+    };
+    img.src = 'escudo.png?v=' + VERSION_APP;   /* si no existe, se mantiene el emblema */
+  }
+
+  /* ---------- Extracto: solo partidos del Real Madrid, 6 días (margen para la medianoche) ---------- */
   function extraerDep(snap, lastMod) {
     if (!snap || typeof snap !== 'object' || !snap.matches || typeof snap.matches !== 'object') { return null; }
-    var hoy = new Date();
-    var claves = [claveFecha(hoy), claveFecha(fechaMas(hoy, 1)), claveFecha(fechaMas(hoy, 2))];
-    var dias = {}, i, j;
-    for (i = 0; i < claves.length; i++) { dias[claves[i]] = []; }
+    var hoy = new Date(), dias = {}, i, j, n;
+    for (n = 0; n <= DEP_DIAS; n++) { dias[claveFecha(fechaMas(hoy, n))] = true; }
+    var partidos = [];
     for (i = 0; i < COMPETICIONES.length; i++) {
       var lista = snap.matches[COMPETICIONES[i][0]];
       if (!lista || !lista.length) { continue; }
       for (j = 0; j < lista.length; j++) {
         var m = lista[j];
         if (!m || m.dateApproximate || typeof m.home !== 'string' || typeof m.away !== 'string') { continue; }
+        var casa = esMadrid(m.home), fuera = esMadrid(m.away);
+        if (casa === fuera) { continue; }   /* ninguno es el Real Madrid (o datos incoherentes) */
         var e = (typeof m.start === 'string' && m.start.length >= 16) ? epochDe(m.start) : null;
         var dia = e !== null ? claveFecha(new Date(e)) : (typeof m.day === 'string' ? m.day : '');
         if (!dias[dia]) { continue; }
@@ -1197,25 +1257,25 @@ svg{display:block;width:100%;height:100%;}
           }
         }
         var res = (m.score && m.score.length === 2 && m.score[0] !== null && m.score[1] !== null && m.score[0] !== undefined) ? [m.score[0], m.score[1]] : null;
-        dias[dia].push({ c: COMPETICIONES[i][0], h: m.home, a: m.away, e: e, r: typeof m.round === 'string' ? m.round : '', tv: canales, s: res });
+        partidos.push({ c: COMPETICIONES[i][1], cc: COMPETICIONES[i][3], dep: COMPETICIONES[i][2], rival: casa ? m.away : m.home, casa: casa,
+          e: e, d: dia, r: typeof m.round === 'string' ? m.round : '', tv: canales, s: res });
       }
     }
-    for (var d in dias) {
-      if (dias.hasOwnProperty(d)) {
-        dias[d].sort(function (x, y) {
-          return (x.e === null ? 9e15 : x.e) - (y.e === null ? 9e15 : y.e);
-        });
-      }
-    }
+    partidos.sort(function (x, y) { return ordenDe(x) - ordenDe(y); });
     var comprobado = (typeof snap.checked === 'string' && snap.checked.length >= 16) ? epochDe(snap.checked) : null;
-    return { comprobado: comprobado, lastMod: lastMod || '', obtenido: Date.now(), dias: dias };
+    return { comprobado: comprobado, lastMod: lastMod || '', obtenido: Date.now(), desde: claveFecha(hoy), partidos: partidos };
+  }
+  /* Sin hora confirmada: se ordena al final de su día. */
+  function ordenDe(p) {
+    if (p.e !== null) { return p.e; }
+    var q = p.d.split('-');
+    return new Date(parseInt(q[0], 10), parseInt(q[1], 10) - 1, parseInt(q[2], 10), 23, 59).getTime();
   }
 
   function pedirDep(lastModPrevio) {
     dep.cargando = true;
     dep.ultimoIntento = Date.now();
     pintarDep();
-    /* 1) HEAD barato: si el archivo no ha cambiado, no se descargan ~1 MB. */
     var cab = new XMLHttpRequest();
     var hecho = false;
     function descargar() {
@@ -1243,7 +1303,7 @@ svg{display:block;width:100%;height:100%;}
           var snap = null;
           try { snap = JSON.parse(xhr.responseText); } catch (e) { snap = null; }
           var ex = extraerDep(snap, xhr.getResponseHeader('Last-Modified'));
-          snap = null;   /* liberar memoria del archivo completo */
+          snap = null;   /* liberar el archivo completo cuanto antes */
           if (ex) { terminar(null, ex); } else { terminar('formato desconocido'); }
         };
         xhr.onerror = function () { terminar('sin conexión'); };
@@ -1253,7 +1313,8 @@ svg{display:block;width:100%;height:100%;}
         terminar(e.message);
       }
     }
-    if (!lastModPrevio) { descargar(); return; }
+    /* El extracto depende del día: si es de otro día, se descarga aunque el archivo no haya cambiado. */
+    if (!lastModPrevio || !dep.datos || dep.datos.desde !== claveFecha(new Date())) { descargar(); return; }
     try {
       cab.open('HEAD', DEP_URL + '?t=' + Date.now(), true);
       cab.timeout = 15000;
@@ -1281,133 +1342,140 @@ svg{display:block;width:100%;height:100%;}
   function revisarDep() {
     if (dep.cargando || navigator.onLine === false) { pintarDep(); return; }
     var ahora = new Date(), t = ahora.getTime(), h = ahora.getHours();
-    var d = dep.datos;
-    var espera;
+    var d = dep.datos, espera;
     if (!d) {
       espera = dep.error ? DEP_ERROR : 0;
     } else if (dep.error) {
       espera = DEP_ERROR;
     } else {
-      /* Fútbol TV Automático se regenera una vez al día (≈ 21:13–22:30 en invierno). */
       var antiguo = !d.comprobado || (t - d.comprobado > 20 * 60 * 60 * 1000);
       espera = (antiguo && (h >= 21 || h < 1)) ? DEP_ESPERA : DEP_NORMAL;
-      /* El extracto debe cubrir hoy y mañana. */
-      if (!d.dias[claveFecha(ahora)] || !d.dias[claveFecha(fechaMas(ahora, 1))]) { espera = 0; }
+      if (d.desde !== claveFecha(ahora)) { espera = 0; }   /* nuevo día: recalcular la ventana */
     }
     var referencia = d && !dep.error ? d.obtenido : dep.ultimoIntento;
-    if (t - (referencia || 0) >= espera) {
-      pedirDep(d && !dep.error ? d.lastMod : (d ? d.lastMod : ''));
-      return;
-    }
+    if (t - (referencia || 0) >= espera) { pedirDep(d ? d.lastMod : ''); return; }
     pintarDep();
   }
 
+  /* Partidos dentro de la ventana actual (hoy + 4), aunque el extracto sea de ayer. */
+  function partidosVisibles() {
+    if (!dep.datos || !dep.datos.partidos) { return null; }
+    var hoy = new Date(), ok = {}, out = [], n;
+    for (n = 0; n < DEP_DIAS; n++) { ok[claveFecha(fechaMas(hoy, n))] = true; }
+    for (n = 0; n < dep.datos.partidos.length; n++) {
+      if (ok[dep.datos.partidos[n].d]) { out.push(dep.datos.partidos[n]); }
+    }
+    return out;
+  }
+  function proximoPartido(lista, t) {
+    var hoy = claveFecha(new Date(t));
+    for (var i = 0; i < lista.length; i++) {
+      var p = lista[i];
+      if (p.e !== null && p.e > t) { return p; }
+      if (p.e === null && p.d > hoy) { return p; }
+    }
+    return null;
+  }
+  function textoDia(clave) {
+    var hoy = new Date(), q = clave.split('-');
+    var d = new Date(parseInt(q[0], 10), parseInt(q[1], 10) - 1, parseInt(q[2], 10));
+    var rel = clave === claveFecha(hoy) ? 'Hoy' : (clave === claveFecha(fechaMas(hoy, 1)) ? 'Mañana' : DIAS[d.getDay()]);
+    return rel + ' ' + d.getDate() + ' ' + MESES_C[d.getMonth()];
+  }
+  function textoDiaCorto(clave) {
+    var hoy = new Date(), q = clave.split('-');
+    var d = new Date(parseInt(q[0], 10), parseInt(q[1], 10) - 1, parseInt(q[2], 10));
+    var rel = clave === claveFecha(hoy) ? 'Hoy' : (clave === claveFecha(fechaMas(hoy, 1)) ? 'Mañana' : DIAS_CORTOS[d.getDay()]);
+    return rel + ' ' + d.getDate() + ' ' + MESES_C[d.getMonth()];
+  }
   function resultadoDe(p, t, comprobado) {
     if (p.s) {
       var finalizado = p.e !== null && comprobado && comprobado >= p.e + DEP_DURACION;
       return '<div class="marcador">' + escapar(p.s[0]) + ' – ' + escapar(p.s[1]) + '</div><div class="p-nota">' +
-        (finalizado ? 'Resultado' : 'Marcador a las ' + (comprobado ? horaCorta(new Date(comprobado)) : '—') + ' · no en directo') + '</div>';
+        (finalizado ? 'Resultado' : 'Marcador a las ' + (comprobado ? horaCorta(new Date(comprobado)) : '—') + '<br>no en directo') + '</div>';
     }
     if (p.e !== null && t >= p.e && t < p.e + DEP_DURACION) { return '<div class="p-nota">En juego<br>sin marcador en directo</div>'; }
     if (p.e !== null && t >= p.e + DEP_DURACION) { return '<div class="p-nota">Resultado<br>no disponible</div>'; }
     return '';
   }
 
+  function tarjetaPartido(p, t, prox, comprobado) {
+    var pasado = p.e !== null && t >= p.e;
+    return '<div class="mm-p' + (pasado ? ' pasado' : '') + (p === prox ? ' proximo' : '') + '">' +
+      '<div class="mm-cuando">' + (p.e !== null ? '<div class="mm-hora">' + horaCorta(new Date(p.e)) + '</div>' : '<div class="mm-hora tbc">Hora por<br>confirmar</div>') +
+      '<div class="mm-dia">' + textoDia(p.d) + '</div></div>' +
+      '<div class="mm-info"><div class="mm-rival">' + escapar(p.rival) + '</div>' +
+      '<div class="mm-comp"><b>' + (p.casa ? 'En casa' : 'Fuera') + '</b> · ' + escapar(p.c) + (p.r ? ' · ' + escapar(p.r) : '') + '</div>' +
+      '<div class="mm-tv' + (p.tv.length ? '' : ' tbc') + '">' + (p.tv.length ? escapar(p.tv.join(' · ')) : 'Canal por confirmar') + '</div></div>' +
+      '<div class="mm-res">' + resultadoDe(p, t, comprobado) + '</div></div>';
+  }
+
   function pintarDep() {
-    var ahora = new Date(), t = ahora.getTime();
-    var hoy = claveFecha(ahora), manana = claveFecha(fechaMas(ahora, 1));
-    var verHoy = dep.vista === 'hoy';
-    var clave = verHoy ? hoy : manana;
-    var d = dep.datos;
-    var lista = d && d.dias ? d.dias[clave] : null;
-
-    $('d-hoy').className = verHoy ? 'activa' : '';
-    $('d-man').className = verHoy ? '' : 'activa';
-    texto($('d-fecha'), fechaLarga(clave));
-
-    /* Estado */
+    var t = Date.now(), d = dep.datos;
     var punto = 'punto', estado;
     if (!d) {
       punto = dep.error ? 'punto off' : 'punto medio';
-      estado = dep.cargando ? 'Descargando la agenda…' : (dep.error ? 'Sin datos (' + dep.error + ') · reintentando' : 'Cargando…');
+      estado = dep.cargando ? 'Descargando…' : (dep.error ? 'Sin datos (' + dep.error + ') · reintentando' : 'Cargando…');
     } else {
       var edad = d.comprobado ? t - d.comprobado : 0;
       estado = 'Datos de ' + (d.comprobado ? fechaCorta(d.comprobado) : 'fecha desconocida');
       if (edad > 54 * 3600000) { punto = 'punto off'; estado += ' · desactualizados'; }
-      else if (edad > 30 * 3600000) { punto = 'punto medio'; estado += ' · pendiente de la actualización diaria'; }
+      else if (edad > 30 * 3600000) { punto = 'punto medio'; estado += ' · pendiente de actualizar'; }
       if (dep.cargando) { estado += ' · comprobando…'; }
       else if (dep.error) { punto = 'punto medio'; estado += ' · sin conexión'; }
     }
     $('d-punto').className = punto;
     texto($('d-estado'), estado);
 
-    pintarTeselaDep(d, hoy, manana, t);
+    var lista = partidosVisibles();
+    var prox = lista ? proximoPartido(lista, t) : null;
+    pintarTeselaDep(lista, prox, t);
 
-    var cont = $('d-lista');
-    if (!lista) {
-      html(cont, '<div class="vacio-luz">' + (d ? 'Los datos guardados no incluyen este día.<br>Se actualizarán en la próxima descarga.' :
-        (dep.error ? 'No se ha podido descargar la agenda.<br>Se reintentará automáticamente.' : 'Descargando la agenda deportiva…')) + '</div>');
-      return;
-    }
-    if (!lista.length) {
-      html(cont, '<div class="vacio-luz">No hay partidos ' + (verHoy ? 'hoy' : 'mañana') +
-        ' en LaLiga, Champions League, Copa del Rey,<br>Segunda Federación Grupo 1, Liga ACB ni Euroliga.</div>');
-      return;
-    }
-
-    /* Agrupar por competición; grupos ordenados por su primer partido. */
-    var grupos = {}, orden = [], i;
-    for (i = 0; i < lista.length; i++) {
-      if (!grupos[lista[i].c]) { grupos[lista[i].c] = []; orden.push(lista[i].c); }
-      grupos[lista[i].c].push(lista[i]);
-    }
-    var h = '';
-    for (i = 0; i < orden.length; i++) {
-      var info = null;
-      for (var k = 0; k < COMPETICIONES.length; k++) { if (COMPETICIONES[k][0] === orden[i]) { info = COMPETICIONES[k]; } }
-      var ps = grupos[orden[i]];
-      h += '<div class="comp"><div class="comp-cab"><span class="ico" style="color:' + (info[2] === 'basket' ? '#ff8a65' : '#4cd27a') + '">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-        (info[2] === 'basket' ? ICONO_BASKET : ICONOS.futbol) + '</svg></span>' + escapar(info[1]) +
-        '<i>' + (ps[0].r ? escapar(ps[0].r) + ' · ' : '') + ps.length + (ps.length === 1 ? ' partido' : ' partidos') + '</i></div><div class="partidos">';
-      for (var j = 0; j < ps.length; j++) {
-        var pa = ps[j];
-        h += '<div class="partido">' +
-          (pa.e !== null ? '<div class="p-hora">' + horaCorta(new Date(pa.e)) + '</div>' : '<div class="p-hora tbc">Hora por<br>confirmar</div>') +
-          '<div class="p-eq"><div>' + escapar(pa.h) + '</div><div>' + escapar(pa.a) + '</div>' +
-          '<div class="p-tv' + (pa.tv.length ? '' : ' tbc') + '">' + (pa.tv.length ? escapar(pa.tv.join(' · ')) : 'Canal por confirmar') + '</div></div>' +
-          '<div class="p-res">' + resultadoDe(pa, t, d.comprobado) + '</div></div>';
+    var deportes = [['futbol', 'mm-futbol'], ['basket', 'mm-basket']];
+    for (var k = 0; k < 2; k++) {
+      var cont = $(deportes[k][1]);
+      if (!lista) {
+        html(cont, '<div class="mm-vacio">' + (dep.error ? 'No se han podido descargar los datos.<br>Se reintentará automáticamente.' : 'Cargando partidos…') + '</div>');
+        continue;
       }
-      h += '</div></div>';
+      var h = '';
+      for (var i = 0; i < lista.length; i++) {
+        if (lista[i].dep === deportes[k][0]) { h += tarjetaPartido(lista[i], t, prox, d.comprobado); }
+      }
+      html(cont, h || '<div class="mm-vacio">Sin partidos en los próximos 5 días</div>');
     }
-    html(cont, h);
   }
 
-  function pintarTeselaDep(d, hoy, manana, t) {
+  function pintarTeselaDep(lista, prox, t) {
     var dato = $('td-futbol'), p = $('tp-futbol');
-    if (!d || !d.dias || !d.dias[hoy]) {
+    p.className = 'tp-madrid';
+    if (!lista) {
       texto(dato, '');
-      html(p, dep.error ? 'Sin conexión con la agenda' : 'Cargando agenda…');
+      html(p, dep.error ? 'Sin conexión con los datos' : 'Cargando partidos…');
       return;
     }
-    var lh = d.dias[hoy], lm = d.dias[manana] || [];
-    var prox = null;
-    for (var i = 0; i < lh.length; i++) { if (lh[i].e !== null && lh[i].e + 15 * 60000 > t) { prox = lh[i]; break; } }
-    dato.className = 'tesela-dato dato-luz';
-    if (prox) {
-      texto(dato, horaCorta(new Date(prox.e)));
-      html(p, escapar(prox.h) + ' – ' + escapar(prox.a) + '<br>Hoy ' + lh.length + ' · mañana ' + lm.length + ' partidos');
-    } else {
+    dato.className = 'tesela-dato';
+    if (!prox) {
       texto(dato, '');
-      html(p, (lh.length ? 'Hoy: ' + lh.length + ' partidos (sin más pendientes)' : 'Hoy no hay partidos') + '<br>Mañana: ' + lm.length + (lm.length === 1 ? ' partido' : ' partidos'));
+      html(p, '<b>Sin partidos</b>en los próximos 5 días');
+      return;
     }
+    texto(dato, prox.e !== null ? horaCorta(new Date(prox.e)) : '--:--');
+    html(p, '<b>' + escapar(prox.rival) + '</b>' +
+      (prox.dep === 'basket' ? 'Baloncesto' : 'Fútbol') + ' · ' + escapar(prox.cc || prox.c) + ' · ' + (prox.casa ? 'en casa' : 'fuera') + '<br>' +
+      textoDiaCorto(prox.d) + ' · ' + (prox.e === null ? 'hora por confirmar' :
+      (prox.tv.length ? escapar(prox.tv[0]) + (prox.tv.length > 1 ? ' +' + (prox.tv.length - 1) : '') : 'canal por confirmar')));
   }
 
   function iniciarDep() {
     var g = leerJSON(CLAVE_DEP);
-    if (g && g.dias && typeof g.obtenido === 'number') { dep.datos = g; }
-    $('d-hoy').addEventListener('click', function () { dep.vista = 'hoy'; pintarDep(); $('d-lista').scrollTop = 0; });
-    $('d-man').addEventListener('click', function () { dep.vista = 'manana'; pintarDep(); $('d-lista').scrollTop = 0; });
+    if (g && g.partidos && typeof g.obtenido === 'number') { dep.datos = g; }
+    var e = leer(CLAVE_ESCUDO);
+    if (e && e.indexOf('data:image/') === 0) { dep.escudo = e; }
+    html($('mm-ico-f'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONOS.futbol + '</svg>');
+    html($('mm-ico-b'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONO_BASKET + '</svg>');
+    aplicarEscudo();
+    cargarEscudoOpcional();
     revisarDep();
     setInterval(revisarDep, 60000);
   }
