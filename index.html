@@ -318,7 +318,7 @@ svg{display:block;width:100%;height:100%;}
     <section class="vista" id="v-dep">
       <div class="dep">
         <div class="dep-cab">
-          <div class="mm-titulo"><span class="escudo"></span><div><div class="luz-tit">Mi Madrid<span>próximos 5 días</span></div><div class="luz-fecha">Real Madrid · fútbol y baloncesto</div></div></div>
+          <div class="mm-titulo"><span class="escudo"></span><div><div class="luz-tit">Real Madrid<span>próximos 5 días</span></div><div class="luz-fecha">Primer equipo · fútbol y baloncesto</div></div></div>
           <div class="dep-est"><span class="punto medio" id="d-punto"></span><span id="d-estado">Cargando…</span></div>
         </div>
         <div class="mm-cols">
@@ -382,7 +382,7 @@ svg{display:block;width:100%;height:100%;}
   'use strict';
 
   /* IMPORTANTE: al publicar una versión nueva, cambiar este número Y el de version.json. */
-  var VERSION_APP = '0.7.0';
+  var VERSION_APP = '0.7.1';
   var VERSION = 'v' + VERSION_APP + ' · fase 7';
   var CLAVE_SECCION = 'nexo_seccion';
 
@@ -403,7 +403,7 @@ svg{display:block;width:100%;height:100%;}
     { id: 'inicio', nombre: 'Inicio', icono: 'inicio', color: '#eceef1' },
     { id: 'tiempo', nombre: 'Tiempo', titulo: 'Meteorología', icono: 'tiempo', color: '#5aa9ff', fase: 3, real: true },
     { id: 'luz', nombre: 'Luz', titulo: 'Electricidad', icono: 'luz', color: '#f2c14e', fase: 4, real: true },
-    { id: 'futbol', nombre: 'Mi Madrid', titulo: 'Mi Madrid', icono: 'futbol', color: '#4cd27a', fase: 5, real: true, escudo: true },
+    { id: 'futbol', nombre: 'Real Madrid', titulo: 'Real Madrid', icono: 'futbol', color: '#4cd27a', fase: 5, real: true, escudo: true },
     { id: 'radio', nombre: 'Radio', titulo: 'Radio deportiva', icono: 'radio', color: '#ff8a65', fase: 6, real: true },
     { id: 'noche', nombre: 'Noche', titulo: 'Modo nocturno', icono: 'noche', color: '#b39ddb', fase: 7, real: true }
   ];
@@ -510,6 +510,7 @@ svg{display:block;width:100%;height:100%;}
   }
 
   /* ---------- Reloj ---------- */
+  var ultimoTic = 0;
   function tic() {
     var d = new Date();
     var hhmm = dos(d.getHours()) + ':' + dos(d.getMinutes());
@@ -518,7 +519,10 @@ svg{display:block;width:100%;height:100%;}
     texto($('hora-mini'), hhmm);
     texto($('fecha-grande'), DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]);
     comprobarCambioHora(d);
-    if (noche.listo) { revisarNoche(d); comprobarInactividad(d.getTime()); }
+    var tActual = d.getTime();
+    if (ultimoTic && tActual - ultimoTic > 5000) { alReanudar(); }   /* el reloj estuvo parado: iOS suspendió la app */
+    ultimoTic = tActual;
+    if (noche.listo) { revisarNoche(d); comprobarInactividad(tActual); }
     setTimeout(tic, 1000 - (Date.now() % 1000) + 15);
   }
 
@@ -1755,8 +1759,11 @@ svg{display:block;width:100%;height:100%;}
   var ultimaActividad = Date.now();
   function marcarActividad() { ultimaActividad = Date.now(); }
   function comprobarInactividad(t) {
-    if (noche.activo || !seccionActual || seccionActual === 'inicio') { return; }
-    if (t - ultimaActividad >= INACTIVIDAD) { ir('inicio'); }
+    if (noche.activo || t - ultimaActividad < INACTIVIDAD) { return; }
+    /* Durante el horario nocturno programado se vuelve al reloj nocturno. */
+    if (noche.auto && enVentana(new Date(t))) { activarNoche(true); return; }
+    /* De día se vuelve a Inicio (si ya está en Inicio, no se hace nada). */
+    if (seccionActual && seccionActual !== 'inicio') { ir('inicio'); }
   }
 
   /* =====================================================================
@@ -1764,7 +1771,7 @@ svg{display:block;width:100%;height:100%;}
      ===================================================================== */
   var CLAVE_NOCHE = 'nexo_noche_v1';
   var NOCHE_PASO = 30;   /* minutos por pulsación de − / + */
-  var noche = { listo: false, activo: false, porHorario: false, auto: true, ini: 23 * 60, fin: 8 * 60, suprimidoHasta: 0, minutoPintado: '' };
+  var noche = { listo: false, estabaDentro: false, activo: false, porHorario: false, auto: true, ini: 23 * 60, fin: 8 * 60, suprimidoHasta: 0, minutoPintado: '' };
 
   function minutosDe(d) { return d.getHours() * 60 + d.getMinutes(); }
   function textoMinutos(m) { return dos(Math.floor(m / 60)) + ':' + dos(m % 60); }
@@ -1811,22 +1818,21 @@ svg{display:block;width:100%;height:100%;}
     var ahora = new Date();
     noche.activo = false;
     $('noche').className = '';
-    if (manual && enVentana(ahora)) {
-      /* No reactivar hasta que termine la noche en curso. */
-      noche.suprimidoHasta = finVentana(ahora);
-      guardarNoche();
-    }
-    marcarActividad();
+    if (manual && noche.suprimidoHasta) { noche.suprimidoHasta = 0; guardarNoche(); }   /* limpia el dato de la v0.7.0 */
+    marcarActividad();   /* empiezan a contar los 120 s */
     ir('inicio');
   }
   /* Se llama cada segundo desde el reloj; normalmente no hace nada. */
   function revisarNoche(d) {
+    var dentro = noche.auto && enVentana(d);   /* calculado con la hora real, no con temporizadores */
     if (noche.activo) {
       pintarRelojNoche(d);
-      if (noche.porHorario && (!noche.auto || !enVentana(d))) { salirNoche(false); }
-      return;
+      if (dentro) { noche.porHorario = true; }   /* si se activó a mano y empieza el horario, termina con él */
+      else if (noche.porHorario) { salirNoche(false); }
+    } else if (dentro && !noche.estabaDentro) {
+      activarNoche(true);   /* entrada en el horario nocturno */
     }
-    if (noche.auto && enVentana(d) && d.getTime() >= noche.suprimidoHasta) { activarNoche(true); }
+    noche.estabaDentro = dentro;
   }
 
   function pintarAjustesNoche() {
@@ -1843,7 +1849,7 @@ svg{display:block;width:100%;height:100%;}
       info = 'La hora de inicio y la de fin deben ser distintas.';
     } else {
       info = 'Se activará a las ' + textoMinutos(noche.ini) + ' y se apagará a las ' + textoMinutos(noche.fin) + '.';
-      if (noche.suprimidoHasta > Date.now()) { info += '<br>Esta noche se ha salido a mano: volverá a activarse en el próximo horario.'; }
+      info += '<br>Durante ese horario, tras 2 minutos sin tocar la pantalla vuelve al reloj nocturno.';
     }
     html($('nc-info'), info + '<br>El brillo se ajusta en el propio iPad (Centro de control).');
   }
@@ -1878,6 +1884,21 @@ svg{display:block;width:100%;height:100%;}
     revisarNoche(new Date());
   }
 
+  /* =====================================================================
+     RECUPERACIÓN TRAS SUSPENSIÓN
+     Al volver la app (pantalla desbloqueada, vuelta a primer plano o hueco
+     en el reloj) se aplica de inmediato el modo que corresponde a la hora
+     real y se revisan los datos. Las revisiones no duplican descargas.
+     ===================================================================== */
+  var ultimaReanudacion = 0;
+  function alReanudar() {
+    var t = Date.now();
+    if (t - ultimaReanudacion < 2000) { return; }   /* varios avisos seguidos cuentan como uno */
+    ultimaReanudacion = t;
+    if (noche.listo) { revisarNoche(new Date(t)); comprobarInactividad(t); }
+    revisarMeteo(); revisarLuz(); revisarDep();
+  }
+
   /* ---------- Arranque ---------- */
   construir();
   tic();
@@ -1900,8 +1921,10 @@ svg{display:block;width:100%;height:100%;}
     setTimeout(revisarMeteo, 3000);
   });
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { revisarMeteo(); revisarLuz(); revisarDep(); }
+    if (!document.hidden) { alReanudar(); }
   });
+  window.addEventListener('pageshow', function () { alReanudar(); });
+  window.addEventListener('focus', function () { alReanudar(); });
 
   /* Evita el rebote de la página, salvo dentro de listas desplazables. */
   document.addEventListener('touchmove', function (e) {
